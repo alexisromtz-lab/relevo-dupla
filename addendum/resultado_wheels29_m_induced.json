@@ -1,0 +1,635 @@
+{
+  "schema": "wheels29-m-induced/1",
+  "corte": "CHEQUEO_M_GLOBAL_VS_INDUCIDA_WHEELS_29",
+  "fecha": "2026-12-28",
+  "pregunta": "¿La diferencia de definición M_G (SCC mayor de G-e) vs M_L (SCC mayor de L-e), que en PyPI mueve 7/587 puentes y el pico both de 4/6 a 0/3, altera algún registro de wheels_29?",
+  "licencia_codigo": "GPL-3.0-or-later",
+  "licencia_datos": "CC BY 4.0",
+  "inputs_sha256": {
+    "relevo_direccion/datos/grafos_29.json": "9f8f687e5e9a39ececfa76fdde50f842f6097f25a2f6de01749445e4fd176033",
+    "relevo_direccion/datos/relevo_wheels_29.json": "d6a19dd3cce09b8a0fcc9256c5ebbbd545532724602b7a876f5bd82d487b3533",
+    "relevo_direccion/instrumento/fase_py.py": "52585d9f143509c9c901d2300a55e0b47aac32f5080e68a5c96d9a3017d90152"
+  },
+  "resumen": {
+    "puentes": 5780,
+    "mem_ok": 5780,
+    "c2_ok": 5780,
+    "lado_G_ok": 5780,
+    "relays_saved": 38,
+    "relays_saved_no_forward": 9,
+    "relays_ind": 38,
+    "relays_ind_no_forward": 9
+  },
+  "paquetes_con_scc_externa": {
+    "dagster": {
+      "L": 510,
+      "externos_no_triviales": 1,
+      "max_outside": 7,
+      "puentes": 166,
+      "divergentes": 0,
+      "margen_min_M_L_menos_max_outside": 493
+    },
+    "databricks-sdk": {
+      "L": 8,
+      "externos_no_triviales": 1,
+      "max_outside": 3,
+      "puentes": 6,
+      "divergentes": 0,
+      "margen_min_M_L_menos_max_outside": 1
+    },
+    "fastapi": {
+      "L": 9,
+      "externos_no_triviales": 1,
+      "max_outside": 5,
+      "puentes": 8,
+      "divergentes": 0,
+      "margen_min_M_L_menos_max_outside": 0
+    },
+    "httpx": {
+      "L": 11,
+      "externos_no_triviales": 1,
+      "max_outside": 6,
+      "puentes": 8,
+      "divergentes": 0,
+      "margen_min_M_L_menos_max_outside": 2
+    },
+    "huggingface_hub": {
+      "L": 70,
+      "externos_no_triviales": 1,
+      "max_outside": 3,
+      "puentes": 67,
+      "divergentes": 0,
+      "margen_min_M_L_menos_max_outside": 30
+    },
+    "jupyter_server": {
+      "L": 17,
+      "externos_no_triviales": 2,
+      "max_outside": 2,
+      "puentes": 12,
+      "divergentes": 0,
+      "margen_min_M_L_menos_max_outside": 12
+    },
+    "mlflow": {
+      "L": 619,
+      "externos_no_triviales": 12,
+      "max_outside": 4,
+      "puentes": 376,
+      "divergentes": 0,
+      "margen_min_M_L_menos_max_outside": 595
+    },
+    "openai": {
+      "L": 1432,
+      "externos_no_triviales": 1,
+      "max_outside": 5,
+      "puentes": 1154,
+      "divergentes": 0,
+      "margen_min_M_L_menos_max_outside": 1372
+    },
+    "prefect": {
+      "L": 308,
+      "externos_no_triviales": 1,
+      "max_outside": 6,
+      "puentes": 211,
+      "divergentes": 0,
+      "margen_min_M_L_menos_max_outside": 266
+    },
+    "sentry-sdk": {
+      "L": 35,
+      "externos_no_triviales": 5,
+      "max_outside": 9,
+      "puentes": 23,
+      "divergentes": 0,
+      "margen_min_M_L_menos_max_outside": 20
+    },
+    "sqlalchemy": {
+      "L": 119,
+      "externos_no_triviales": 5,
+      "max_outside": 18,
+      "puentes": 28,
+      "divergentes": 0,
+      "margen_min_M_L_menos_max_outside": 96
+    },
+    "tornado": {
+      "L": 7,
+      "externos_no_triviales": 2,
+      "max_outside": 2,
+      "puentes": 5,
+      "divergentes": 0,
+      "margen_min_M_L_menos_max_outside": 2
+    },
+    "uvicorn": {
+      "L": 9,
+      "externos_no_triviales": 1,
+      "max_outside": 2,
+      "puentes": 13,
+      "divergentes": 0,
+      "margen_min_M_L_menos_max_outside": 6
+    },
+    "wandb": {
+      "L": 219,
+      "externos_no_triviales": 2,
+      "max_outside": 6,
+      "puentes": 142,
+      "divergentes": 0,
+      "margen_min_M_L_menos_max_outside": 185
+    }
+  },
+  "por_paquete": {
+    "aiohttp": {
+      "L": 43,
+      "externos_no_triviales": 0,
+      "max_outside": 0,
+      "puentes": 12,
+      "divergentes": 0,
+      "margen_min_M_L_menos_max_outside": null
+    },
+    "anthropic": {
+      "L": 2283,
+      "externos_no_triviales": 0,
+      "max_outside": 0,
+      "puentes": 1699,
+      "divergentes": 0,
+      "margen_min_M_L_menos_max_outside": null
+    },
+    "celery": {
+      "L": 44,
+      "externos_no_triviales": 0,
+      "max_outside": 0,
+      "puentes": 47,
+      "divergentes": 0,
+      "margen_min_M_L_menos_max_outside": null
+    },
+    "cohere": {
+      "L": 11,
+      "externos_no_triviales": 0,
+      "max_outside": 0,
+      "puentes": 12,
+      "divergentes": 0,
+      "margen_min_M_L_menos_max_outside": null
+    },
+    "dagster": {
+      "L": 510,
+      "externos_no_triviales": 1,
+      "max_outside": 7,
+      "puentes": 166,
+      "divergentes": 0,
+      "margen_min_M_L_menos_max_outside": 493
+    },
+    "databricks-sdk": {
+      "L": 8,
+      "externos_no_triviales": 1,
+      "max_outside": 3,
+      "puentes": 6,
+      "divergentes": 0,
+      "margen_min_M_L_menos_max_outside": 1
+    },
+    "dbt-core": {
+      "L": 157,
+      "externos_no_triviales": 0,
+      "max_outside": 0,
+      "puentes": 97,
+      "divergentes": 0,
+      "margen_min_M_L_menos_max_outside": null
+    },
+    "fastapi": {
+      "L": 9,
+      "externos_no_triviales": 1,
+      "max_outside": 5,
+      "puentes": 8,
+      "divergentes": 0,
+      "margen_min_M_L_menos_max_outside": 0
+    },
+    "gradio": {
+      "L": 118,
+      "externos_no_triviales": 0,
+      "max_outside": 0,
+      "puentes": 96,
+      "divergentes": 0,
+      "margen_min_M_L_menos_max_outside": null
+    },
+    "httpx": {
+      "L": 11,
+      "externos_no_triviales": 1,
+      "max_outside": 6,
+      "puentes": 8,
+      "divergentes": 0,
+      "margen_min_M_L_menos_max_outside": 2
+    },
+    "huggingface_hub": {
+      "L": 70,
+      "externos_no_triviales": 1,
+      "max_outside": 3,
+      "puentes": 67,
+      "divergentes": 0,
+      "margen_min_M_L_menos_max_outside": 30
+    },
+    "jupyter_server": {
+      "L": 17,
+      "externos_no_triviales": 2,
+      "max_outside": 2,
+      "puentes": 12,
+      "divergentes": 0,
+      "margen_min_M_L_menos_max_outside": 12
+    },
+    "mlflow": {
+      "L": 619,
+      "externos_no_triviales": 12,
+      "max_outside": 4,
+      "puentes": 376,
+      "divergentes": 0,
+      "margen_min_M_L_menos_max_outside": 595
+    },
+    "nbconvert": {
+      "L": 2,
+      "externos_no_triviales": 0,
+      "max_outside": 0,
+      "puentes": 2,
+      "divergentes": 0,
+      "margen_min_M_L_menos_max_outside": null
+    },
+    "openai": {
+      "L": 1432,
+      "externos_no_triviales": 1,
+      "max_outside": 5,
+      "puentes": 1154,
+      "divergentes": 0,
+      "margen_min_M_L_menos_max_outside": 1372
+    },
+    "pinecone": {
+      "L": 40,
+      "externos_no_triviales": 0,
+      "max_outside": 0,
+      "puentes": 48,
+      "divergentes": 0,
+      "margen_min_M_L_menos_max_outside": null
+    },
+    "prefect": {
+      "L": 308,
+      "externos_no_triviales": 1,
+      "max_outside": 6,
+      "puentes": 211,
+      "divergentes": 0,
+      "margen_min_M_L_menos_max_outside": 266
+    },
+    "qdrant-client": {
+      "L": 11,
+      "externos_no_triviales": 0,
+      "max_outside": 0,
+      "puentes": 20,
+      "divergentes": 0,
+      "margen_min_M_L_menos_max_outside": null
+    },
+    "sentry-sdk": {
+      "L": 35,
+      "externos_no_triviales": 5,
+      "max_outside": 9,
+      "puentes": 23,
+      "divergentes": 0,
+      "margen_min_M_L_menos_max_outside": 20
+    },
+    "sqlalchemy": {
+      "L": 119,
+      "externos_no_triviales": 5,
+      "max_outside": 18,
+      "puentes": 28,
+      "divergentes": 0,
+      "margen_min_M_L_menos_max_outside": 96
+    },
+    "starlette": {
+      "L": 15,
+      "externos_no_triviales": 0,
+      "max_outside": 0,
+      "puentes": 9,
+      "divergentes": 0,
+      "margen_min_M_L_menos_max_outside": null
+    },
+    "stripe": {
+      "L": 1399,
+      "externos_no_triviales": 0,
+      "max_outside": 0,
+      "puentes": 939,
+      "divergentes": 0,
+      "margen_min_M_L_menos_max_outside": null
+    },
+    "tokenizers": {
+      "L": 8,
+      "externos_no_triviales": 0,
+      "max_outside": 0,
+      "puentes": 12,
+      "divergentes": 0,
+      "margen_min_M_L_menos_max_outside": null
+    },
+    "tornado": {
+      "L": 7,
+      "externos_no_triviales": 2,
+      "max_outside": 2,
+      "puentes": 5,
+      "divergentes": 0,
+      "margen_min_M_L_menos_max_outside": 2
+    },
+    "twilio": {
+      "L": 732,
+      "externos_no_triviales": 0,
+      "max_outside": 0,
+      "puentes": 568,
+      "divergentes": 0,
+      "margen_min_M_L_menos_max_outside": null
+    },
+    "uvicorn": {
+      "L": 9,
+      "externos_no_triviales": 1,
+      "max_outside": 2,
+      "puentes": 13,
+      "divergentes": 0,
+      "margen_min_M_L_menos_max_outside": 6
+    },
+    "wandb": {
+      "L": 219,
+      "externos_no_triviales": 2,
+      "max_outside": 6,
+      "puentes": 142,
+      "divergentes": 0,
+      "margen_min_M_L_menos_max_outside": 185
+    }
+  },
+  "divergentes": [],
+  "relays_bajo_inducida": [
+    {
+      "pkg": "anthropic",
+      "u": "anthropic._types",
+      "v": "anthropic._response",
+      "C2_inducido": 11,
+      "C2_global": 11
+    },
+    {
+      "pkg": "dagster",
+      "u": "dagster._core.definitions.partitions.schedule_type",
+      "v": "dagster._serdes",
+      "C2_inducido": 2,
+      "C2_global": 2
+    },
+    {
+      "pkg": "dagster",
+      "u": "dagster._serdes",
+      "v": "dagster._serdes.config_class",
+      "C2_inducido": 2,
+      "C2_global": 2
+    },
+    {
+      "pkg": "dagster",
+      "u": "dagster._utils.schedules",
+      "v": "dagster._core.definitions.partitions.schedule_type",
+      "C2_inducido": 2,
+      "C2_global": 2
+    },
+    {
+      "pkg": "fastapi",
+      "u": "fastapi.utils",
+      "v": "fastapi",
+      "C2_inducido": 3,
+      "C2_global": 3
+    },
+    {
+      "pkg": "huggingface_hub",
+      "u": "huggingface_hub.utils._runtime",
+      "v": "huggingface_hub",
+      "C2_inducido": 11,
+      "C2_global": 11
+    },
+    {
+      "pkg": "mlflow",
+      "u": "mlflow.demo",
+      "v": "mlflow.demo.generators",
+      "C2_inducido": 2,
+      "C2_global": 2
+    },
+    {
+      "pkg": "mlflow",
+      "u": "mlflow.demo.generators",
+      "v": "mlflow.demo.generators.review_queues",
+      "C2_inducido": 2,
+      "C2_global": 2
+    },
+    {
+      "pkg": "mlflow",
+      "u": "mlflow.demo.generators.review_queues",
+      "v": "mlflow.genai.label_schemas",
+      "C2_inducido": 2,
+      "C2_global": 2
+    },
+    {
+      "pkg": "mlflow",
+      "u": "mlflow.genai.discovery.job",
+      "v": "mlflow.genai.discovery.pipeline",
+      "C2_inducido": 2,
+      "C2_global": 2
+    },
+    {
+      "pkg": "mlflow",
+      "u": "mlflow.models.evaluation",
+      "v": "mlflow.models.evaluation.base",
+      "C2_inducido": 13,
+      "C2_global": 13
+    },
+    {
+      "pkg": "mlflow",
+      "u": "mlflow.models.evaluation.base",
+      "v": "mlflow.models.evaluation.evaluator_registry",
+      "C2_inducido": 3,
+      "C2_global": 3
+    },
+    {
+      "pkg": "mlflow",
+      "u": "mlflow.server.handlers",
+      "v": "mlflow.demo",
+      "C2_inducido": 2,
+      "C2_global": 2
+    },
+    {
+      "pkg": "mlflow",
+      "u": "mlflow.server.handlers",
+      "v": "mlflow.genai.optimize.job",
+      "C2_inducido": 5,
+      "C2_global": 5
+    },
+    {
+      "pkg": "mlflow",
+      "u": "mlflow.telemetry.events",
+      "v": "mlflow.genai.scorers.deepeval",
+      "C2_inducido": 6,
+      "C2_global": 6
+    },
+    {
+      "pkg": "mlflow",
+      "u": "mlflow.telemetry.events",
+      "v": "mlflow.genai.scorers.ragas",
+      "C2_inducido": 5,
+      "C2_global": 5
+    },
+    {
+      "pkg": "mlflow",
+      "u": "mlflow.tracing.config",
+      "v": "mlflow.entities.span",
+      "C2_inducido": 2,
+      "C2_global": 2
+    },
+    {
+      "pkg": "mlflow",
+      "u": "mlflow.transformers.model_io",
+      "v": "mlflow.utils.model_utils",
+      "C2_inducido": 2,
+      "C2_global": 2
+    },
+    {
+      "pkg": "mlflow",
+      "u": "mlflow.xgboost",
+      "v": "mlflow.sklearn",
+      "C2_inducido": 3,
+      "C2_global": 3
+    },
+    {
+      "pkg": "openai",
+      "u": "openai._client",
+      "v": "openai.resources.files",
+      "C2_inducido": 2,
+      "C2_global": 2
+    },
+    {
+      "pkg": "pinecone",
+      "u": "pinecone",
+      "v": "pinecone.admin",
+      "C2_inducido": 2,
+      "C2_global": 2
+    },
+    {
+      "pkg": "pinecone",
+      "u": "pinecone._internal.http_client",
+      "v": "pinecone",
+      "C2_inducido": 8,
+      "C2_global": 8
+    },
+    {
+      "pkg": "pinecone",
+      "u": "pinecone.admin",
+      "v": "pinecone.admin.admin",
+      "C2_inducido": 2,
+      "C2_global": 2
+    },
+    {
+      "pkg": "prefect",
+      "u": "prefect.flows",
+      "v": "prefect.runner",
+      "C2_inducido": 3,
+      "C2_global": 3
+    },
+    {
+      "pkg": "prefect",
+      "u": "prefect.server.api.background_workers",
+      "v": "prefect.server.events.services.triggers",
+      "C2_inducido": 2,
+      "C2_global": 2
+    },
+    {
+      "pkg": "prefect",
+      "u": "prefect.server.api.server",
+      "v": "prefect.server.api.background_workers",
+      "C2_inducido": 7,
+      "C2_global": 7
+    },
+    {
+      "pkg": "prefect",
+      "u": "prefect.server.api.workers",
+      "v": "prefect.server.utilities.worker_channel",
+      "C2_inducido": 2,
+      "C2_global": 2
+    },
+    {
+      "pkg": "prefect",
+      "u": "prefect.server.events.services.triggers",
+      "v": "prefect.server.events.triggers",
+      "C2_inducido": 2,
+      "C2_global": 2
+    },
+    {
+      "pkg": "sentry-sdk",
+      "u": "sentry_sdk",
+      "v": "sentry_sdk.api",
+      "C2_inducido": 2,
+      "C2_global": 2
+    },
+    {
+      "pkg": "sentry-sdk",
+      "u": "sentry_sdk.api",
+      "v": "sentry_sdk.crons",
+      "C2_inducido": 2,
+      "C2_global": 2
+    },
+    {
+      "pkg": "wandb",
+      "u": "wandb",
+      "v": "wandb.sdk",
+      "C2_inducido": 2,
+      "C2_global": 2
+    },
+    {
+      "pkg": "wandb",
+      "u": "wandb.apis.public",
+      "v": "wandb.apis.public.jobs",
+      "C2_inducido": 13,
+      "C2_global": 13
+    },
+    {
+      "pkg": "wandb",
+      "u": "wandb.apis.public.jobs",
+      "v": "wandb.sdk.launch._launch_add",
+      "C2_inducido": 13,
+      "C2_global": 13
+    },
+    {
+      "pkg": "wandb",
+      "u": "wandb.sdk",
+      "v": "wandb.sdk.wandb_sweep",
+      "C2_inducido": 2,
+      "C2_global": 2
+    },
+    {
+      "pkg": "wandb",
+      "u": "wandb.sdk.launch._launch_add",
+      "v": "wandb.sdk.launch.builder.build",
+      "C2_inducido": 9,
+      "C2_global": 9
+    },
+    {
+      "pkg": "wandb",
+      "u": "wandb.sdk.launch.agent.agent",
+      "v": "wandb.sdk.launch.sweeps.scheduler",
+      "C2_inducido": 3,
+      "C2_global": 3
+    },
+    {
+      "pkg": "wandb",
+      "u": "wandb.sdk.launch.builder.build",
+      "v": "wandb.sdk.launch.loader",
+      "C2_inducido": 5,
+      "C2_global": 5
+    },
+    {
+      "pkg": "wandb",
+      "u": "wandb.sdk.launch.loader",
+      "v": "wandb.sdk.launch.runner.kubernetes_runner",
+      "C2_inducido": 3,
+      "C2_global": 3
+    }
+  ],
+  "checks": {
+    "5_780_puentes": true,
+    "M_global_reproduce_M_y_dc_5780_de_5780": true,
+    "C2_global_reproduce_C2_sellado_5780_de_5780": true,
+    "lado_global_reproduce_lado_sellado_5780_de_5780": true,
+    "38_relays_sellados": true,
+    "reparto_relays_29_7_2_bajo_global": true,
+    "identidad_relay_inducida": true
+  },
+  "todo_verde": true,
+  "veredicto": "sin efecto"
+}

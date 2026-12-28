@@ -1,0 +1,1299 @@
+{
+  "schema": "relevo-direccion/1",
+  "corte": "H_RELEVO_DIRECCION",
+  "fecha": "2026-12-22",
+  "licencia_codigo": "GPL-3.0-or-later",
+  "licencia_datos": "CC BY 4.0",
+  "inputs_sha256": {
+    "datos/grafos_29.json": "9f8f687e5e9a39ececfa76fdde50f842f6097f25a2f6de01749445e4fd176033",
+    "datos/relevo_wheels_29.json": "d6a19dd3cce09b8a0fcc9256c5ebbbd545532724602b7a876f5bd82d487b3533",
+    "instrumento/fase_py.py": "52585d9f143509c9c901d2300a55e0b47aac32f5080e68a5c96d9a3017d90152"
+  },
+  "ley": {
+    "enunciado": "Para todo puente e=(u,v) de L=SCC mayor, con M(e)=SCC mayor de G-e, lost=L-M: forward_only<=>u in M; return_only<=>v in M; both<=>u not in M and v not in M; (u,v in M) imposible.",
+    "equivalencia_FR": "u in M: F=dc,R=0; v in M: F=0,R=dc; ninguno: F>0 y R>0"
+  },
+  "resumen": {
+    "puentes": 5780,
+    "ley_ok": 5780,
+    "fr_ok": 5780,
+    "membresia_ok": 5780,
+    "relays": 38,
+    "relays_ley_ok": 38,
+    "relay_forward_only": 29,
+    "relay_return_only": 7,
+    "relay_both": 2,
+    "relay_neither": 0,
+    "lado_counts": {
+      "forward_only": 2737,
+      "both": 50,
+      "return_only": 2993
+    },
+    "uM": 2737,
+    "vM": 2993,
+    "ninguno": 50,
+    "ambos_M": 0
+  },
+  "checks": {
+    "5_780_puentes": true,
+    "ley_5780_de_5780": true,
+    "fr_5780_de_5780": true,
+    "membresia_5780_de_5780": true,
+    "38_relays": true,
+    "relays_ley_38_de_38": true,
+    "reparto_relays_29_7_2": true,
+    "interestriccion_uM_vM_imposible": true,
+    "paquetes_contraejemplo_exactos": true,
+    "premisas_teorema_relays_38_de_38": true,
+    "cero_mismatches": true
+  },
+  "todo_verde": true,
+  "paquetes_donde_falla_forward_only": {
+    "anthropic": [
+      [
+        "anthropic._types",
+        "anthropic._response",
+        "return_only"
+      ]
+    ],
+    "dagster": [
+      [
+        "dagster._core.definitions.partitions.schedule_type",
+        "dagster._serdes",
+        "return_only"
+      ],
+      [
+        "dagster._serdes",
+        "dagster._serdes.config_class",
+        "return_only"
+      ],
+      [
+        "dagster._utils.schedules",
+        "dagster._core.definitions.partitions.schedule_type",
+        "return_only"
+      ]
+    ],
+    "huggingface_hub": [
+      [
+        "huggingface_hub.utils._runtime",
+        "huggingface_hub",
+        "both"
+      ]
+    ],
+    "mlflow": [
+      [
+        "mlflow.tracing.config",
+        "mlflow.entities.span",
+        "return_only"
+      ],
+      [
+        "mlflow.transformers.model_io",
+        "mlflow.utils.model_utils",
+        "return_only"
+      ]
+    ],
+    "pinecone": [
+      [
+        "pinecone._internal.http_client",
+        "pinecone",
+        "return_only"
+      ],
+      [
+        "pinecone.admin",
+        "pinecone.admin.admin",
+        "both"
+      ]
+    ]
+  },
+  "premisas_teorema_relays": {
+    "n": 38,
+    "ok": 38,
+    "detalle": [
+      {
+        "pkg": "anthropic",
+        "u": "anthropic._types",
+        "v": "anthropic._response",
+        "lado": "return_only",
+        "pred": "return_only",
+        "fuente_es_v": true,
+        "sumidero_es_u": true,
+        "todo_desde_v": true,
+        "todo_hacia_u": true,
+        "ok": true
+      },
+      {
+        "pkg": "dagster",
+        "u": "dagster._core.definitions.partitions.schedule_type",
+        "v": "dagster._serdes",
+        "lado": "return_only",
+        "pred": "return_only",
+        "fuente_es_v": true,
+        "sumidero_es_u": true,
+        "todo_desde_v": true,
+        "todo_hacia_u": true,
+        "ok": true
+      },
+      {
+        "pkg": "dagster",
+        "u": "dagster._serdes",
+        "v": "dagster._serdes.config_class",
+        "lado": "return_only",
+        "pred": "return_only",
+        "fuente_es_v": true,
+        "sumidero_es_u": true,
+        "todo_desde_v": true,
+        "todo_hacia_u": true,
+        "ok": true
+      },
+      {
+        "pkg": "dagster",
+        "u": "dagster._utils.schedules",
+        "v": "dagster._core.definitions.partitions.schedule_type",
+        "lado": "return_only",
+        "pred": "return_only",
+        "fuente_es_v": true,
+        "sumidero_es_u": true,
+        "todo_desde_v": true,
+        "todo_hacia_u": true,
+        "ok": true
+      },
+      {
+        "pkg": "fastapi",
+        "u": "fastapi.utils",
+        "v": "fastapi",
+        "lado": "forward_only",
+        "pred": "forward_only",
+        "fuente_es_v": true,
+        "sumidero_es_u": true,
+        "todo_desde_v": true,
+        "todo_hacia_u": true,
+        "ok": true
+      },
+      {
+        "pkg": "huggingface_hub",
+        "u": "huggingface_hub.utils._runtime",
+        "v": "huggingface_hub",
+        "lado": "both",
+        "pred": "both",
+        "fuente_es_v": true,
+        "sumidero_es_u": true,
+        "todo_desde_v": true,
+        "todo_hacia_u": true,
+        "ok": true
+      },
+      {
+        "pkg": "mlflow",
+        "u": "mlflow.demo",
+        "v": "mlflow.demo.generators",
+        "lado": "forward_only",
+        "pred": "forward_only",
+        "fuente_es_v": true,
+        "sumidero_es_u": true,
+        "todo_desde_v": true,
+        "todo_hacia_u": true,
+        "ok": true
+      },
+      {
+        "pkg": "mlflow",
+        "u": "mlflow.demo.generators",
+        "v": "mlflow.demo.generators.review_queues",
+        "lado": "forward_only",
+        "pred": "forward_only",
+        "fuente_es_v": true,
+        "sumidero_es_u": true,
+        "todo_desde_v": true,
+        "todo_hacia_u": true,
+        "ok": true
+      },
+      {
+        "pkg": "mlflow",
+        "u": "mlflow.demo.generators.review_queues",
+        "v": "mlflow.genai.label_schemas",
+        "lado": "forward_only",
+        "pred": "forward_only",
+        "fuente_es_v": true,
+        "sumidero_es_u": true,
+        "todo_desde_v": true,
+        "todo_hacia_u": true,
+        "ok": true
+      },
+      {
+        "pkg": "mlflow",
+        "u": "mlflow.genai.discovery.job",
+        "v": "mlflow.genai.discovery.pipeline",
+        "lado": "forward_only",
+        "pred": "forward_only",
+        "fuente_es_v": true,
+        "sumidero_es_u": true,
+        "todo_desde_v": true,
+        "todo_hacia_u": true,
+        "ok": true
+      },
+      {
+        "pkg": "mlflow",
+        "u": "mlflow.models.evaluation",
+        "v": "mlflow.models.evaluation.base",
+        "lado": "forward_only",
+        "pred": "forward_only",
+        "fuente_es_v": true,
+        "sumidero_es_u": true,
+        "todo_desde_v": true,
+        "todo_hacia_u": true,
+        "ok": true
+      },
+      {
+        "pkg": "mlflow",
+        "u": "mlflow.models.evaluation.base",
+        "v": "mlflow.models.evaluation.evaluator_registry",
+        "lado": "forward_only",
+        "pred": "forward_only",
+        "fuente_es_v": true,
+        "sumidero_es_u": true,
+        "todo_desde_v": true,
+        "todo_hacia_u": true,
+        "ok": true
+      },
+      {
+        "pkg": "mlflow",
+        "u": "mlflow.server.handlers",
+        "v": "mlflow.demo",
+        "lado": "forward_only",
+        "pred": "forward_only",
+        "fuente_es_v": true,
+        "sumidero_es_u": true,
+        "todo_desde_v": true,
+        "todo_hacia_u": true,
+        "ok": true
+      },
+      {
+        "pkg": "mlflow",
+        "u": "mlflow.server.handlers",
+        "v": "mlflow.genai.optimize.job",
+        "lado": "forward_only",
+        "pred": "forward_only",
+        "fuente_es_v": true,
+        "sumidero_es_u": true,
+        "todo_desde_v": true,
+        "todo_hacia_u": true,
+        "ok": true
+      },
+      {
+        "pkg": "mlflow",
+        "u": "mlflow.telemetry.events",
+        "v": "mlflow.genai.scorers.deepeval",
+        "lado": "forward_only",
+        "pred": "forward_only",
+        "fuente_es_v": true,
+        "sumidero_es_u": true,
+        "todo_desde_v": true,
+        "todo_hacia_u": true,
+        "ok": true
+      },
+      {
+        "pkg": "mlflow",
+        "u": "mlflow.telemetry.events",
+        "v": "mlflow.genai.scorers.ragas",
+        "lado": "forward_only",
+        "pred": "forward_only",
+        "fuente_es_v": true,
+        "sumidero_es_u": true,
+        "todo_desde_v": true,
+        "todo_hacia_u": true,
+        "ok": true
+      },
+      {
+        "pkg": "mlflow",
+        "u": "mlflow.tracing.config",
+        "v": "mlflow.entities.span",
+        "lado": "return_only",
+        "pred": "return_only",
+        "fuente_es_v": true,
+        "sumidero_es_u": true,
+        "todo_desde_v": true,
+        "todo_hacia_u": true,
+        "ok": true
+      },
+      {
+        "pkg": "mlflow",
+        "u": "mlflow.transformers.model_io",
+        "v": "mlflow.utils.model_utils",
+        "lado": "return_only",
+        "pred": "return_only",
+        "fuente_es_v": true,
+        "sumidero_es_u": true,
+        "todo_desde_v": true,
+        "todo_hacia_u": true,
+        "ok": true
+      },
+      {
+        "pkg": "mlflow",
+        "u": "mlflow.xgboost",
+        "v": "mlflow.sklearn",
+        "lado": "forward_only",
+        "pred": "forward_only",
+        "fuente_es_v": true,
+        "sumidero_es_u": true,
+        "todo_desde_v": true,
+        "todo_hacia_u": true,
+        "ok": true
+      },
+      {
+        "pkg": "openai",
+        "u": "openai._client",
+        "v": "openai.resources.files",
+        "lado": "forward_only",
+        "pred": "forward_only",
+        "fuente_es_v": true,
+        "sumidero_es_u": true,
+        "todo_desde_v": true,
+        "todo_hacia_u": true,
+        "ok": true
+      },
+      {
+        "pkg": "pinecone",
+        "u": "pinecone",
+        "v": "pinecone.admin",
+        "lado": "forward_only",
+        "pred": "forward_only",
+        "fuente_es_v": true,
+        "sumidero_es_u": true,
+        "todo_desde_v": true,
+        "todo_hacia_u": true,
+        "ok": true
+      },
+      {
+        "pkg": "pinecone",
+        "u": "pinecone._internal.http_client",
+        "v": "pinecone",
+        "lado": "return_only",
+        "pred": "return_only",
+        "fuente_es_v": true,
+        "sumidero_es_u": true,
+        "todo_desde_v": true,
+        "todo_hacia_u": true,
+        "ok": true
+      },
+      {
+        "pkg": "pinecone",
+        "u": "pinecone.admin",
+        "v": "pinecone.admin.admin",
+        "lado": "both",
+        "pred": "both",
+        "fuente_es_v": true,
+        "sumidero_es_u": true,
+        "todo_desde_v": true,
+        "todo_hacia_u": true,
+        "ok": true
+      },
+      {
+        "pkg": "prefect",
+        "u": "prefect.flows",
+        "v": "prefect.runner",
+        "lado": "forward_only",
+        "pred": "forward_only",
+        "fuente_es_v": true,
+        "sumidero_es_u": true,
+        "todo_desde_v": true,
+        "todo_hacia_u": true,
+        "ok": true
+      },
+      {
+        "pkg": "prefect",
+        "u": "prefect.server.api.background_workers",
+        "v": "prefect.server.events.services.triggers",
+        "lado": "forward_only",
+        "pred": "forward_only",
+        "fuente_es_v": true,
+        "sumidero_es_u": true,
+        "todo_desde_v": true,
+        "todo_hacia_u": true,
+        "ok": true
+      },
+      {
+        "pkg": "prefect",
+        "u": "prefect.server.api.server",
+        "v": "prefect.server.api.background_workers",
+        "lado": "forward_only",
+        "pred": "forward_only",
+        "fuente_es_v": true,
+        "sumidero_es_u": true,
+        "todo_desde_v": true,
+        "todo_hacia_u": true,
+        "ok": true
+      },
+      {
+        "pkg": "prefect",
+        "u": "prefect.server.api.workers",
+        "v": "prefect.server.utilities.worker_channel",
+        "lado": "forward_only",
+        "pred": "forward_only",
+        "fuente_es_v": true,
+        "sumidero_es_u": true,
+        "todo_desde_v": true,
+        "todo_hacia_u": true,
+        "ok": true
+      },
+      {
+        "pkg": "prefect",
+        "u": "prefect.server.events.services.triggers",
+        "v": "prefect.server.events.triggers",
+        "lado": "forward_only",
+        "pred": "forward_only",
+        "fuente_es_v": true,
+        "sumidero_es_u": true,
+        "todo_desde_v": true,
+        "todo_hacia_u": true,
+        "ok": true
+      },
+      {
+        "pkg": "sentry-sdk",
+        "u": "sentry_sdk",
+        "v": "sentry_sdk.api",
+        "lado": "forward_only",
+        "pred": "forward_only",
+        "fuente_es_v": true,
+        "sumidero_es_u": true,
+        "todo_desde_v": true,
+        "todo_hacia_u": true,
+        "ok": true
+      },
+      {
+        "pkg": "sentry-sdk",
+        "u": "sentry_sdk.api",
+        "v": "sentry_sdk.crons",
+        "lado": "forward_only",
+        "pred": "forward_only",
+        "fuente_es_v": true,
+        "sumidero_es_u": true,
+        "todo_desde_v": true,
+        "todo_hacia_u": true,
+        "ok": true
+      },
+      {
+        "pkg": "wandb",
+        "u": "wandb",
+        "v": "wandb.sdk",
+        "lado": "forward_only",
+        "pred": "forward_only",
+        "fuente_es_v": true,
+        "sumidero_es_u": true,
+        "todo_desde_v": true,
+        "todo_hacia_u": true,
+        "ok": true
+      },
+      {
+        "pkg": "wandb",
+        "u": "wandb.apis.public",
+        "v": "wandb.apis.public.jobs",
+        "lado": "forward_only",
+        "pred": "forward_only",
+        "fuente_es_v": true,
+        "sumidero_es_u": true,
+        "todo_desde_v": true,
+        "todo_hacia_u": true,
+        "ok": true
+      },
+      {
+        "pkg": "wandb",
+        "u": "wandb.apis.public.jobs",
+        "v": "wandb.sdk.launch._launch_add",
+        "lado": "forward_only",
+        "pred": "forward_only",
+        "fuente_es_v": true,
+        "sumidero_es_u": true,
+        "todo_desde_v": true,
+        "todo_hacia_u": true,
+        "ok": true
+      },
+      {
+        "pkg": "wandb",
+        "u": "wandb.sdk",
+        "v": "wandb.sdk.wandb_sweep",
+        "lado": "forward_only",
+        "pred": "forward_only",
+        "fuente_es_v": true,
+        "sumidero_es_u": true,
+        "todo_desde_v": true,
+        "todo_hacia_u": true,
+        "ok": true
+      },
+      {
+        "pkg": "wandb",
+        "u": "wandb.sdk.launch._launch_add",
+        "v": "wandb.sdk.launch.builder.build",
+        "lado": "forward_only",
+        "pred": "forward_only",
+        "fuente_es_v": true,
+        "sumidero_es_u": true,
+        "todo_desde_v": true,
+        "todo_hacia_u": true,
+        "ok": true
+      },
+      {
+        "pkg": "wandb",
+        "u": "wandb.sdk.launch.agent.agent",
+        "v": "wandb.sdk.launch.sweeps.scheduler",
+        "lado": "forward_only",
+        "pred": "forward_only",
+        "fuente_es_v": true,
+        "sumidero_es_u": true,
+        "todo_desde_v": true,
+        "todo_hacia_u": true,
+        "ok": true
+      },
+      {
+        "pkg": "wandb",
+        "u": "wandb.sdk.launch.builder.build",
+        "v": "wandb.sdk.launch.loader",
+        "lado": "forward_only",
+        "pred": "forward_only",
+        "fuente_es_v": true,
+        "sumidero_es_u": true,
+        "todo_desde_v": true,
+        "todo_hacia_u": true,
+        "ok": true
+      },
+      {
+        "pkg": "wandb",
+        "u": "wandb.sdk.launch.loader",
+        "v": "wandb.sdk.launch.runner.kubernetes_runner",
+        "lado": "forward_only",
+        "pred": "forward_only",
+        "fuente_es_v": true,
+        "sumidero_es_u": true,
+        "todo_desde_v": true,
+        "todo_hacia_u": true,
+        "ok": true
+      }
+    ]
+  },
+  "por_paquete": {
+    "aiohttp": {
+      "N": 54,
+      "E_all": 311,
+      "L": 43,
+      "puentes": 12,
+      "membresia_ok": 12,
+      "ley_ok": 12,
+      "fr_ok": 12,
+      "lado_counts": {
+        "forward_only": 7,
+        "both": 1,
+        "return_only": 4
+      },
+      "relays": 0,
+      "relays_ley_ok": 0,
+      "relays_pred": {},
+      "relays_detalle": []
+    },
+    "anthropic": {
+      "N": 3209,
+      "E_all": 10912,
+      "L": 2283,
+      "puentes": 1699,
+      "membresia_ok": 1699,
+      "ley_ok": 1699,
+      "fr_ok": 1699,
+      "lado_counts": {
+        "forward_only": 437,
+        "both": 4,
+        "return_only": 1258
+      },
+      "relays": 1,
+      "relays_ley_ok": 1,
+      "relays_pred": {
+        "return_only": 1
+      },
+      "relays_detalle": [
+        [
+          "anthropic._types",
+          "anthropic._response",
+          "return_only"
+        ]
+      ]
+    },
+    "celery": {
+      "N": 161,
+      "E_all": 595,
+      "L": 44,
+      "puentes": 47,
+      "membresia_ok": 47,
+      "ley_ok": 47,
+      "fr_ok": 47,
+      "lado_counts": {
+        "return_only": 21,
+        "forward_only": 25,
+        "both": 1
+      },
+      "relays": 0,
+      "relays_ley_ok": 0,
+      "relays_pred": {},
+      "relays_detalle": []
+    },
+    "cohere": {
+      "N": 361,
+      "E_all": 1421,
+      "L": 11,
+      "puentes": 12,
+      "membresia_ok": 12,
+      "ley_ok": 12,
+      "fr_ok": 12,
+      "lado_counts": {
+        "forward_only": 6,
+        "return_only": 6
+      },
+      "relays": 0,
+      "relays_ley_ok": 0,
+      "relays_pred": {},
+      "relays_detalle": []
+    },
+    "dagster": {
+      "N": 809,
+      "E_all": 6076,
+      "L": 510,
+      "puentes": 166,
+      "membresia_ok": 166,
+      "ley_ok": 166,
+      "fr_ok": 166,
+      "lado_counts": {
+        "forward_only": 118,
+        "return_only": 46,
+        "both": 2
+      },
+      "relays": 3,
+      "relays_ley_ok": 3,
+      "relays_pred": {
+        "return_only": 3
+      },
+      "relays_detalle": [
+        [
+          "dagster._core.definitions.partitions.schedule_type",
+          "dagster._serdes",
+          "return_only"
+        ],
+        [
+          "dagster._serdes",
+          "dagster._serdes.config_class",
+          "return_only"
+        ],
+        [
+          "dagster._utils.schedules",
+          "dagster._core.definitions.partitions.schedule_type",
+          "return_only"
+        ]
+      ]
+    },
+    "databricks-sdk": {
+      "N": 104,
+      "E_all": 254,
+      "L": 8,
+      "puentes": 6,
+      "membresia_ok": 6,
+      "ley_ok": 6,
+      "fr_ok": 6,
+      "lado_counts": {
+        "forward_only": 3,
+        "return_only": 2,
+        "both": 1
+      },
+      "relays": 0,
+      "relays_ley_ok": 0,
+      "relays_pred": {},
+      "relays_detalle": []
+    },
+    "dbt-core": {
+      "N": 231,
+      "E_all": 1151,
+      "L": 157,
+      "puentes": 97,
+      "membresia_ok": 97,
+      "ley_ok": 97,
+      "fr_ok": 97,
+      "lado_counts": {
+        "forward_only": 58,
+        "return_only": 33,
+        "both": 6
+      },
+      "relays": 0,
+      "relays_ley_ok": 0,
+      "relays_pred": {},
+      "relays_detalle": []
+    },
+    "fastapi": {
+      "N": 54,
+      "E_all": 128,
+      "L": 9,
+      "puentes": 8,
+      "membresia_ok": 8,
+      "ley_ok": 8,
+      "fr_ok": 8,
+      "lado_counts": {
+        "forward_only": 4,
+        "return_only": 4
+      },
+      "relays": 1,
+      "relays_ley_ok": 1,
+      "relays_pred": {
+        "forward_only": 1
+      },
+      "relays_detalle": [
+        [
+          "fastapi.utils",
+          "fastapi",
+          "forward_only"
+        ]
+      ]
+    },
+    "gradio": {
+      "N": 182,
+      "E_all": 782,
+      "L": 118,
+      "puentes": 96,
+      "membresia_ok": 96,
+      "ley_ok": 96,
+      "fr_ok": 96,
+      "lado_counts": {
+        "forward_only": 75,
+        "return_only": 19,
+        "both": 2
+      },
+      "relays": 0,
+      "relays_ley_ok": 0,
+      "relays_pred": {},
+      "relays_detalle": []
+    },
+    "httpx": {
+      "N": 23,
+      "E_all": 87,
+      "L": 11,
+      "puentes": 8,
+      "membresia_ok": 8,
+      "ley_ok": 8,
+      "fr_ok": 8,
+      "lado_counts": {
+        "return_only": 3,
+        "forward_only": 5
+      },
+      "relays": 0,
+      "relays_ley_ok": 0,
+      "relays_pred": {},
+      "relays_detalle": []
+    },
+    "huggingface_hub": {
+      "N": 182,
+      "E_all": 676,
+      "L": 70,
+      "puentes": 67,
+      "membresia_ok": 67,
+      "ley_ok": 67,
+      "fr_ok": 67,
+      "lado_counts": {
+        "forward_only": 43,
+        "return_only": 23,
+        "both": 1
+      },
+      "relays": 1,
+      "relays_ley_ok": 1,
+      "relays_pred": {
+        "both": 1
+      },
+      "relays_detalle": [
+        [
+          "huggingface_hub.utils._runtime",
+          "huggingface_hub",
+          "both"
+        ]
+      ]
+    },
+    "jupyter_server": {
+      "N": 88,
+      "E_all": 175,
+      "L": 17,
+      "puentes": 12,
+      "membresia_ok": 12,
+      "ley_ok": 12,
+      "fr_ok": 12,
+      "lado_counts": {
+        "return_only": 5,
+        "forward_only": 5,
+        "both": 2
+      },
+      "relays": 0,
+      "relays_ley_ok": 0,
+      "relays_pred": {},
+      "relays_detalle": []
+    },
+    "mercadopago": {
+      "N": 69,
+      "E_all": 113,
+      "L": 0,
+      "puentes": 0,
+      "membresia_ok": 0,
+      "ley_ok": 0,
+      "fr_ok": 0,
+      "lado_counts": {},
+      "relays": 0,
+      "relays_ley_ok": 0,
+      "relays_pred": {},
+      "relays_detalle": []
+    },
+    "mlflow": {
+      "N": 1315,
+      "E_all": 6871,
+      "L": 619,
+      "puentes": 376,
+      "membresia_ok": 376,
+      "ley_ok": 376,
+      "fr_ok": 376,
+      "lado_counts": {
+        "forward_only": 245,
+        "return_only": 125,
+        "both": 6
+      },
+      "relays": 13,
+      "relays_ley_ok": 13,
+      "relays_pred": {
+        "forward_only": 11,
+        "return_only": 2
+      },
+      "relays_detalle": [
+        [
+          "mlflow.demo",
+          "mlflow.demo.generators",
+          "forward_only"
+        ],
+        [
+          "mlflow.demo.generators",
+          "mlflow.demo.generators.review_queues",
+          "forward_only"
+        ],
+        [
+          "mlflow.demo.generators.review_queues",
+          "mlflow.genai.label_schemas",
+          "forward_only"
+        ],
+        [
+          "mlflow.genai.discovery.job",
+          "mlflow.genai.discovery.pipeline",
+          "forward_only"
+        ],
+        [
+          "mlflow.models.evaluation",
+          "mlflow.models.evaluation.base",
+          "forward_only"
+        ],
+        [
+          "mlflow.models.evaluation.base",
+          "mlflow.models.evaluation.evaluator_registry",
+          "forward_only"
+        ],
+        [
+          "mlflow.server.handlers",
+          "mlflow.demo",
+          "forward_only"
+        ],
+        [
+          "mlflow.server.handlers",
+          "mlflow.genai.optimize.job",
+          "forward_only"
+        ],
+        [
+          "mlflow.telemetry.events",
+          "mlflow.genai.scorers.deepeval",
+          "forward_only"
+        ],
+        [
+          "mlflow.telemetry.events",
+          "mlflow.genai.scorers.ragas",
+          "forward_only"
+        ],
+        [
+          "mlflow.tracing.config",
+          "mlflow.entities.span",
+          "return_only"
+        ],
+        [
+          "mlflow.transformers.model_io",
+          "mlflow.utils.model_utils",
+          "return_only"
+        ],
+        [
+          "mlflow.xgboost",
+          "mlflow.sklearn",
+          "forward_only"
+        ]
+      ]
+    },
+    "nbconvert": {
+      "N": 72,
+      "E_all": 121,
+      "L": 2,
+      "puentes": 2,
+      "membresia_ok": 2,
+      "ley_ok": 2,
+      "fr_ok": 2,
+      "lado_counts": {
+        "both": 2
+      },
+      "relays": 0,
+      "relays_ley_ok": 0,
+      "relays_pred": {},
+      "relays_detalle": []
+    },
+    "openai": {
+      "N": 2078,
+      "E_all": 7984,
+      "L": 1432,
+      "puentes": 1154,
+      "membresia_ok": 1154,
+      "ley_ok": 1154,
+      "fr_ok": 1154,
+      "lado_counts": {
+        "forward_only": 422,
+        "return_only": 726,
+        "both": 6
+      },
+      "relays": 1,
+      "relays_ley_ok": 1,
+      "relays_pred": {
+        "forward_only": 1
+      },
+      "relays_detalle": [
+        [
+          "openai._client",
+          "openai.resources.files",
+          "forward_only"
+        ]
+      ]
+    },
+    "pinecone": {
+      "N": 203,
+      "E_all": 889,
+      "L": 40,
+      "puentes": 48,
+      "membresia_ok": 48,
+      "ley_ok": 48,
+      "fr_ok": 48,
+      "lado_counts": {
+        "forward_only": 25,
+        "return_only": 21,
+        "both": 2
+      },
+      "relays": 3,
+      "relays_ley_ok": 3,
+      "relays_pred": {
+        "forward_only": 1,
+        "return_only": 1,
+        "both": 1
+      },
+      "relays_detalle": [
+        [
+          "pinecone",
+          "pinecone.admin",
+          "forward_only"
+        ],
+        [
+          "pinecone._internal.http_client",
+          "pinecone",
+          "return_only"
+        ],
+        [
+          "pinecone.admin",
+          "pinecone.admin.admin",
+          "both"
+        ]
+      ]
+    },
+    "prefect": {
+      "N": 866,
+      "E_all": 3230,
+      "L": 308,
+      "puentes": 211,
+      "membresia_ok": 211,
+      "ley_ok": 211,
+      "fr_ok": 211,
+      "lado_counts": {
+        "forward_only": 131,
+        "return_only": 76,
+        "both": 4
+      },
+      "relays": 5,
+      "relays_ley_ok": 5,
+      "relays_pred": {
+        "forward_only": 5
+      },
+      "relays_detalle": [
+        [
+          "prefect.flows",
+          "prefect.runner",
+          "forward_only"
+        ],
+        [
+          "prefect.server.api.background_workers",
+          "prefect.server.events.services.triggers",
+          "forward_only"
+        ],
+        [
+          "prefect.server.api.server",
+          "prefect.server.api.background_workers",
+          "forward_only"
+        ],
+        [
+          "prefect.server.api.workers",
+          "prefect.server.utilities.worker_channel",
+          "forward_only"
+        ],
+        [
+          "prefect.server.events.services.triggers",
+          "prefect.server.events.triggers",
+          "forward_only"
+        ]
+      ]
+    },
+    "qdrant-client": {
+      "N": 106,
+      "E_all": 311,
+      "L": 11,
+      "puentes": 20,
+      "membresia_ok": 20,
+      "ley_ok": 20,
+      "fr_ok": 20,
+      "lado_counts": {
+        "return_only": 10,
+        "forward_only": 10
+      },
+      "relays": 0,
+      "relays_ley_ok": 0,
+      "relays_pred": {},
+      "relays_detalle": []
+    },
+    "safetensors": {
+      "N": 7,
+      "E_all": 6,
+      "L": 0,
+      "puentes": 0,
+      "membresia_ok": 0,
+      "ley_ok": 0,
+      "fr_ok": 0,
+      "lado_counts": {},
+      "relays": 0,
+      "relays_ley_ok": 0,
+      "relays_pred": {},
+      "relays_detalle": []
+    },
+    "sentry-sdk": {
+      "N": 201,
+      "E_all": 995,
+      "L": 35,
+      "puentes": 23,
+      "membresia_ok": 23,
+      "ley_ok": 23,
+      "fr_ok": 23,
+      "lado_counts": {
+        "forward_only": 18,
+        "return_only": 5
+      },
+      "relays": 2,
+      "relays_ley_ok": 2,
+      "relays_pred": {
+        "forward_only": 2
+      },
+      "relays_detalle": [
+        [
+          "sentry_sdk",
+          "sentry_sdk.api",
+          "forward_only"
+        ],
+        [
+          "sentry_sdk.api",
+          "sentry_sdk.crons",
+          "forward_only"
+        ]
+      ]
+    },
+    "sqlalchemy": {
+      "N": 258,
+      "E_all": 2455,
+      "L": 119,
+      "puentes": 28,
+      "membresia_ok": 28,
+      "ley_ok": 28,
+      "fr_ok": 28,
+      "lado_counts": {
+        "forward_only": 24,
+        "return_only": 4
+      },
+      "relays": 0,
+      "relays_ley_ok": 0,
+      "relays_pred": {},
+      "relays_detalle": []
+    },
+    "starlette": {
+      "N": 36,
+      "E_all": 133,
+      "L": 15,
+      "puentes": 9,
+      "membresia_ok": 9,
+      "ley_ok": 9,
+      "fr_ok": 9,
+      "lado_counts": {
+        "return_only": 3,
+        "forward_only": 6
+      },
+      "relays": 0,
+      "relays_ley_ok": 0,
+      "relays_pred": {},
+      "relays_detalle": []
+    },
+    "stripe": {
+      "N": 1661,
+      "E_all": 8406,
+      "L": 1399,
+      "puentes": 939,
+      "membresia_ok": 939,
+      "ley_ok": 939,
+      "fr_ok": 939,
+      "lado_counts": {
+        "forward_only": 399,
+        "return_only": 540
+      },
+      "relays": 0,
+      "relays_ley_ok": 0,
+      "relays_pred": {},
+      "relays_detalle": []
+    },
+    "tokenizers": {
+      "N": 16,
+      "E_all": 42,
+      "L": 8,
+      "puentes": 12,
+      "membresia_ok": 12,
+      "ley_ok": 12,
+      "fr_ok": 12,
+      "lado_counts": {
+        "both": 2,
+        "forward_only": 5,
+        "return_only": 5
+      },
+      "relays": 0,
+      "relays_ley_ok": 0,
+      "relays_pred": {},
+      "relays_detalle": []
+    },
+    "tornado": {
+      "N": 76,
+      "E_all": 386,
+      "L": 7,
+      "puentes": 5,
+      "membresia_ok": 5,
+      "ley_ok": 5,
+      "fr_ok": 5,
+      "lado_counts": {
+        "return_only": 1,
+        "forward_only": 4
+      },
+      "relays": 0,
+      "relays_ley_ok": 0,
+      "relays_pred": {},
+      "relays_detalle": []
+    },
+    "twilio": {
+      "N": 774,
+      "E_all": 4869,
+      "L": 732,
+      "puentes": 568,
+      "membresia_ok": 568,
+      "ley_ok": 568,
+      "fr_ok": 568,
+      "lado_counts": {
+        "return_only": 5,
+        "forward_only": 560,
+        "both": 3
+      },
+      "relays": 0,
+      "relays_ley_ok": 0,
+      "relays_pred": {},
+      "relays_detalle": []
+    },
+    "uvicorn": {
+      "N": 46,
+      "E_all": 109,
+      "L": 9,
+      "puentes": 13,
+      "membresia_ok": 13,
+      "ley_ok": 13,
+      "fr_ok": 13,
+      "lado_counts": {
+        "return_only": 7,
+        "forward_only": 6
+      },
+      "relays": 0,
+      "relays_ley_ok": 0,
+      "relays_pred": {},
+      "relays_detalle": []
+    },
+    "wandb": {
+      "N": 571,
+      "E_all": 2125,
+      "L": 219,
+      "puentes": 142,
+      "membresia_ok": 142,
+      "ley_ok": 142,
+      "fr_ok": 142,
+      "lado_counts": {
+        "forward_only": 96,
+        "both": 5,
+        "return_only": 41
+      },
+      "relays": 8,
+      "relays_ley_ok": 8,
+      "relays_pred": {
+        "forward_only": 8
+      },
+      "relays_detalle": [
+        [
+          "wandb",
+          "wandb.sdk",
+          "forward_only"
+        ],
+        [
+          "wandb.apis.public",
+          "wandb.apis.public.jobs",
+          "forward_only"
+        ],
+        [
+          "wandb.apis.public.jobs",
+          "wandb.sdk.launch._launch_add",
+          "forward_only"
+        ],
+        [
+          "wandb.sdk",
+          "wandb.sdk.wandb_sweep",
+          "forward_only"
+        ],
+        [
+          "wandb.sdk.launch._launch_add",
+          "wandb.sdk.launch.builder.build",
+          "forward_only"
+        ],
+        [
+          "wandb.sdk.launch.agent.agent",
+          "wandb.sdk.launch.sweeps.scheduler",
+          "forward_only"
+        ],
+        [
+          "wandb.sdk.launch.builder.build",
+          "wandb.sdk.launch.loader",
+          "forward_only"
+        ],
+        [
+          "wandb.sdk.launch.loader",
+          "wandb.sdk.launch.runner.kubernetes_runner",
+          "forward_only"
+        ]
+      ]
+    }
+  },
+  "mismatches": [],
+  "tiempo_s": 215.8
+}

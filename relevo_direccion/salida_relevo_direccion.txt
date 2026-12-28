@@ -1,0 +1,7 @@
+H_RELEVO_DIRECCION — ley de direccion sobre wheels_29
+puentes=5780  ley_ok=5780  fr_ok=5780  membresia_ok=5780
+uM=2737  vM=2993  ninguno=50  ambos_M=0
+relays=38  forward_only=29  return_only=7  both=2  neither=0
+checks: {"5_780_puentes": true, "ley_5780_de_5780": true, "fr_5780_de_5780": true, "membresia_5780_de_5780": true, "38_relays": true, "relays_ley_38_de_38": true, "reparto_relays_29_7_2": true, "interestriccion_uM_vM_imposible": true, "paquetes_contraejemplo_exactos": true, "premisas_teorema_relays_38_de_38": true, "cero_mismatches": true}
+paquetes contraejemplo (relays no forward_only): {"anthropic": [["anthropic._types", "anthropic._response", "return_only"]], "dagster": [["dagster._core.definitions.partitions.schedule_type", "dagster._serdes", "return_only"], ["dagster._serdes", "dagster._serdes.config_class", "return_only"], ["dagster._utils.schedules", "dagster._core.definitions.partitions.schedule_type", "return_only"]], "huggingface_hub": [["huggingface_hub.utils._runtime", "huggingface_hub", "both"]], "mlflow": [["mlflow.tracing.config", "mlflow.entities.span", "return_only"], ["mlflow.transformers.model_io", "mlflow.utils.model_utils", "return_only"]], "pinecone": [["pinecone._internal.http_client", "pinecone", "return_only"], ["pinecone.admin", "pinecone.admin.admin", "both"]]}
+premisas del teorema en relays: 38/38

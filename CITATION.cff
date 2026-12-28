@@ -1,0 +1,46 @@
+cff-version: 1.2.0
+message: "Si usas este corte, cita la release v1.1.0 (incluye v1.0.0 íntegro) y el DOI de concepto asignado en el primer depósito."
+title: "H_RELEVO — dupla cerrada y adendo de definición: ley de dirección de puentes en Cond(L−e), falsación fuera de muestra de H_RELEVO_OBS y corrección M_global → M_inducida"
+abstract: >-
+  Release v1.1.0 de relevo-dupla. Contiene íntegro v1.0.0 y un adendo.
+  H_RELEVO_DIRECCION (teorema de orden exacto): forward_only ⇔ u∈M(e),
+  return_only ⇔ v∈M(e), both ⇔ u,v∉M(e), u,v∈M imposible; 5,780/5,780
+  puentes con 0 mismatches, 38/38 relevos con reparto 29/7/2/0 y premisas
+  38/38; los 5 paquetes contraejemplo (anthropic, dagster, huggingface_hub,
+  mlflow, pinecone) quedan explicados. H_RELEVO_OBS se falsa fuera de
+  muestra: en cohorte:* deferred (n=6), ρ(relay_rate, Δ_obs) = +0.0926,
+  IC bootstrap 95 % [−0.8944, +0.9487] cubre 0, p_perm = 0.90, AUC = 0.667.
+  Adendo: (a) chequeo nuevo M_global vs M_inducida sobre wheels_29 →
+  0/5,780 divergencias (14/29 paquetes con SCC externa; fastapi caso límite
+  por empate resuelto con nodo mínimo), 7/7 comprobaciones, RC 0;
+  (b) corrección PyPI: el pico both primario 4/6 pasa a 0/3 con M inducido y
+  el agregado de los 90 paquetes de 6/47 a 2/44 (OR 1.473, Fisher p = 0.646,
+  estratificado p = 0.174), falsando H_RELEVO_TASA_BOTH; litestar queda como
+  único residuo 2/5 sin réplica; (c) β no predice el relevo: β_max_sin_lazos
+  es identidad con el bit (2 TP / 0 FP / 0 FN / 48 TN), β_lost da 5 FP y
+  β_cond 19 FP en los 50 puentes both de wheels_29; matiz de auto-lazos en
+  gunicorn. No se reabre F1 ni se tocan salida-4 (73b7462) ni salida-5
+  (05fa87f). Trabajo abierto: H_RELEVO_DOMINANCIA_EXTERNA, relación de β_cond
+  con observabilidad, H_RELEVO_TASA_LADO en PyPI y H_RELEVO_ESPECTRO_SCC.
+  Código GPL-3.0-or-later; fase_py.py upstream MIT; notas, datos, salidas,
+  JSON y manifiestos CC BY 4.0.
+authors:
+  - family-names: "Román Martínez"
+    given-names: "José Alexis"
+    affiliation: "Platino Labs"
+    orcid: "https://orcid.org/0009-0001-9116-075X"
+    email: "alexis_romtz@hotmail.com"
+type: software
+license: "CC-BY-4.0"
+keywords:
+  - dependency graphs
+  - strong bridges
+  - bridge direction
+  - condensation poset
+  - relay rate
+  - out-of-sample falsification
+  - measurement definition
+  - SCC spectrum
+  - reproducibility
+version: 1.1.0
+date-released: "2026-12-28"

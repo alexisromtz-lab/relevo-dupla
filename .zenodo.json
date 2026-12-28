@@ -1,0 +1,30 @@
+{
+  "title": "H_RELEVO — dupla cerrada y adendo de definición: ley de dirección de puentes en Cond(L−e), falsación fuera de muestra de H_RELEVO_OBS y corrección M_global → M_inducida",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "<p>Release <strong>v1.1.0</strong> de <code>relevo-dupla</code>: incluye íntegro <code>v1.0.0</code> y un adendo. Corte sobre puentes y relevos en <code>wheels_29</code> (29 wheels, snapshot congelado, <strong>5,780 puentes</strong>) y en 90 paquetes PyPI (<strong>587 puentes</strong>).</p><p><strong>H_RELEVO_DIRECCION (teorema de orden exacto):</strong> <code>forward_only ⇔ u∈M(e)</code> (2,737), <code>return_only ⇔ v∈M(e)</code> (2,993), <code>both ⇔ u,v∉M(e)</code> (50), <code>u,v∈M(e)</code> imposible (0); <code>5,780/5,780</code> con 0 mismatches; 38/38 relevos con reparto <code>29/7/2/0</code>; premisas del teorema 38/38; los 5 paquetes contraejemplo (<code>anthropic</code>, <code>dagster</code>, <code>huggingface_hub</code>, <code>mlflow</code>, <code>pinecone</code>) quedan explicados por la membresía en <code>M(e)</code>.</p><p><strong>H_RELEVO_OBS (falsada fuera de muestra):</strong> en <code>cohorte:*</code> <code>deferred</code> (<code>n=6</code>), <code>ρ(relay_rate, Δ_obs) = +0.0926</code>, IC bootstrap 95 % <code>[−0.8944, +0.9487]</code> (cubre 0), <code>p_perm = 0.90</code> (720), AUC <code>0.667 &lt; 0.75</code>; el falsador preregistrado se dispara y la correlación <code>+0.785</code> de <code>wheels_29</code> (<code>deferred n=10</code>, 6 ceros) queda como artefacto de muestra pequeña.</p><p><strong>Adendo v1.1.0.</strong> (a) Chequeo nuevo <code>M_global</code> vs <code>M_inducida</code> sobre <code>wheels_29</code>: <strong>0/5,780 divergencias</strong>; 14/29 paquetes tienen SCC externa no trivial y ninguna domina al núcleo residual, con <code>fastapi</code> como caso límite (empate a 5 nodos resuelto por nodo mínimo); 7/7 comprobaciones, RC 0. (b) Corrección PyPI: el pico <code>both</code> primario <code>4/6</code> pasa a <strong><code>0/3</code></strong> con <code>M(e)</code> inducido en <code>L−e</code>, y el agregado de los 90 paquetes de <code>6/47</code> a <code>2/44</code> (OR 1.473, Fisher <code>p = 0.646</code>; estratificado <code>p = 0.174</code>), lo que <strong>falsa <code>H_RELEVO_TASA_BOTH</code></strong>; <code>litestar</code> queda como único residuo (<code>2/5</code>, sin réplica en los otros 25 paquetes con puentes <code>both</code>). La regla de dominancia externa predice la divergencia <code>587/587</code>. (c) <code>β</code> no predice el relevo: <code>β_max_sin_lazos &gt; 0</code> es identidad con el bit (<code>2 TP / 0 FP / 0 FN / 48 TN</code> en 50 <code>both</code>; <code>2/0/0/42</code> en los 44 inducidos); <code>β_lost</code> da 5 FP y <code>β_cond</code> 19 FP (11 y 11 en PyPI); matiz de auto-lazos en <code>gunicorn</code> (<code>L = 2</code>, 2 FP sin excluirlos).</p><p><strong>No cambia:</strong> F1 ni <code>publicacion/salida-4</code> (<code>73b7462</code>) ni <code>publicacion/salida-5</code> (<code>05fa87f</code>), que se conservan byte a byte con sus manifiestos. <strong>Trabajo abierto:</strong> <code>H_RELEVO_DOMINANCIA_EXTERNA</code> como ley general, relación de <code>β_cond</code> con <code>φ</code>/observabilidad, <code>H_RELEVO_TASA_LADO</code> en PyPI (OR 1.29, <code>p = 0.5637</code>, sin potencia) y <code>H_RELEVO_ESPECTRO_SCC</code>.</p><p>Licencia: nota, JSON, salida, datos y manifiesto bajo CC BY 4.0; código bajo GPL-3.0-or-later; <code>fase_py.py</code> upstream bajo MIT. Repositorio previsto: https://github.com/alexisromtz-lab/relevo-dupla; el DOI de versión se emitirá en el primer depósito.</p>",
+  "language": "spa",
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "version": "1.1.0",
+  "publication_date": "2026-12-28",
+  "creators": [
+    {
+      "name": "Román Martínez, José Alexis",
+      "affiliation": "Platino Labs",
+      "orcid": "0009-0001-9116-075X"
+    }
+  ],
+  "keywords": [
+    "dependency graphs",
+    "strong bridges",
+    "bridge direction",
+    "condensation poset",
+    "relay rate",
+    "out-of-sample falsification",
+    "measurement definition",
+    "SCC spectrum",
+    "reproducibility"
+  ],
+  "notes": "Paquete relevo-dupla v1.1.0 (Salida 6), adendo sobre v1.0.0 (Salida 5). Bundles sellados: relevo_direccion (6/6 y 16/16), relevo_obs_oos (5/5 y 15/15), corte-tasa-both (6/6 y 11/11), corte-beta (6/6 y 13/13). Verificador offline 15/15 checks; chequeo M_global vs M_inducida 7/7 con RC 0. Textos: articulo-tecnico-relevo.md (1,375 palabras) y correo-academico-msr.md (9 líneas de contenido). Código GPL-3.0-or-later; fase_py.py upstream MIT; nota, JSON, salidas, datos y manifiestos CC BY 4.0. Estado: staging previo al primer depósito; repositorio previsto https://github.com/alexisromtz-lab/relevo-dupla; el DOI de versión se emitirá al depositar."
+}

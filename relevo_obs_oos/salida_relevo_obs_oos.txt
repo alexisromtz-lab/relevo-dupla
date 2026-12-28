@@ -1,0 +1,12 @@
+H_RELEVO_OBS fuera de muestra — cohorte:* deferred (n=6)
+id                  rr         delta_obs
+cohorte:flask              0.5  0.146341
+cohorte:pydantic           0.5  0.009101
+cohorte:poetry          0.0882  0.335420
+cohorte:click              0.0  0.048387
+cohorte:rich               0.0  0.030928
+cohorte:werkzeug           0.0  0.070822
+rho=0.09258200997725513  p_exacta=0.9  IC95_bootstrap=[-0.894427190999916, 0.9486832980505138]
+AUC(rr>0 vs rr=0)=0.6666666666666666  pos=3 cero=3
+falsador_dispara=True
+checks: {"muestra_primaria_6": true, "primaria_todos_cohorte": true, "sin_overlap_nombres_wheels_29": true, "evaluables_6": true, "dc_ok_todos": true, "prediccion_signo_positivo": true, "prediccion_auc_ge_075": false, "falsador_no_dispara": false}

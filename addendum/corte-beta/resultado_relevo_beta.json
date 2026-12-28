@@ -1,0 +1,7027 @@
+{
+  "schema": "relevo-beta/1",
+  "corte": "H_RELEVO_BETA",
+  "fecha": "2026-12-22",
+  "licencia_codigo": "GPL-3.0-or-later",
+  "licencia_datos": "CC BY 4.0",
+  "inputs_sha256": {
+    "instrumento/fase_py.py": "52585d9f143509c9c901d2300a55e0b47aac32f5080e68a5c96d9a3017d90152",
+    "datos/grafos_29.json": "9f8f687e5e9a39ececfa76fdde50f842f6097f25a2f6de01749445e4fd176033",
+    "datos/relevo_wheels_29.json": "d6a19dd3cce09b8a0fcc9256c5ebbbd545532724602b7a876f5bd82d487b3533",
+    "datos/grafos_pypi.json": "2720f856156510e4c4a88137501f66c204c908b2d6a8eca3202d2a8bc618e542",
+    "datos/resultado_replica_pypi.json": "2ca48f57f4424c87e5b342801b9d1589b2923e858ee16cdc672a48ea239105c1"
+  },
+  "definiciones": {
+    "beta": "beta(C) = E_interno(C) - |C| + 1 dentro de cada SCC C de lost",
+    "beta_lost": "rango ciclomatico no dirigido del subgrafo inducido por lost",
+    "beta_cond": "rango ciclomatico no dirigido de la condensacion D de L-e",
+    "familia": "multiset de (w(C), beta(C)) sobre SCCs de lost",
+    "modo_inducida": "M(e) = SCC mayor de L-e (Cond(L-e) canonico)",
+    "modo_global": "M(e) = SCC mayor de G-e (definicion del corte PyPI previo)"
+  },
+  "checks": {
+    "testigo_mlflow_C2_2_beta_1": true,
+    "testigo_aiohttp_C2_0_beta_0": true,
+    "testigo_mismo_dag_no_ponderado": true,
+    "wheels50_n50": true,
+    "wheels50_coincide_saved": true,
+    "wheels50_identidad_beta_max": true,
+    "wheels50_identidad_w_beta_sin_lazos": true,
+    "pypi6_saved_n6": true,
+    "pypi6_global_coincide_saved": true,
+    "pypi6_global_identidad_beta": true,
+    "pypi6_inducida_0_relays": true,
+    "pypi6_inducida_both_n3": true,
+    "pypi90_both_inducidos_n44": true,
+    "pypi90_identidad_beta_sin_lazos": true,
+    "pypi90_beta_con_lazos_2_fp_auto_lazos": true
+  },
+  "todo_verde": true,
+  "testigo": {
+    "mlflow": {
+      "u": "mlflow.tracing.config",
+      "v": "mlflow.entities.span",
+      "saved": {
+        "C2": 2,
+        "lado": "return_only",
+        "M": 617,
+        "dc": 2
+      },
+      "analisis": {
+        "modo": "inducida",
+        "L": 619,
+        "M": 617,
+        "lost": 2,
+        "lado": "return_only",
+        "C2": 2,
+        "relay": true,
+        "familia": [
+          {
+            "w": 2,
+            "E_internal": 2,
+            "E_internal_sin_lazos": 2,
+            "beta": 1,
+            "beta_sin_lazos": 1
+          }
+        ],
+        "beta_max": 1,
+        "beta_max_sin_lazos": 1,
+        "beta_sum": 1,
+        "beta_lost": 1,
+        "beta_lost_componentes": 1,
+        "beta_cond": 0,
+        "beta_cond_componentes": 1,
+        "n_componentes_Le": 2,
+        "identidad_w_beta_sin_lazos": true,
+        "identidad_w_beta_con_lazos": true,
+        "ley_direccion_ok": true
+      }
+    },
+    "aiohttp": {
+      "u": "aiohttp.client_middlewares",
+      "v": "aiohttp.client_reqrep",
+      "saved": {
+        "C2": 0,
+        "lado": "return_only",
+        "M": 42,
+        "dc": 1
+      },
+      "analisis": {
+        "modo": "inducida",
+        "L": 43,
+        "M": 42,
+        "lost": 1,
+        "lado": "return_only",
+        "C2": 0,
+        "relay": false,
+        "familia": [
+          {
+            "w": 1,
+            "E_internal": 0,
+            "E_internal_sin_lazos": 0,
+            "beta": 0,
+            "beta_sin_lazos": 0
+          }
+        ],
+        "beta_max": 0,
+        "beta_max_sin_lazos": 0,
+        "beta_sum": 0,
+        "beta_lost": 0,
+        "beta_lost_componentes": 1,
+        "beta_cond": 0,
+        "beta_cond_componentes": 1,
+        "n_componentes_Le": 2,
+        "identidad_w_beta_sin_lazos": true,
+        "identidad_w_beta_con_lazos": true,
+        "ley_direccion_ok": true
+      }
+    }
+  },
+  "wheels_29_both": {
+    "resumen": {
+      "n": 50,
+      "relays": 2,
+      "terminal": 48,
+      "beta_max_pos_vs_relay": {
+        "TP": 2,
+        "FP": 0,
+        "FN": 0,
+        "TN": 48,
+        "n": 50
+      },
+      "beta_max_sin_lazos_pos_vs_relay": {
+        "TP": 2,
+        "FP": 0,
+        "FN": 0,
+        "TN": 48,
+        "n": 50
+      },
+      "beta_lost_pos_vs_relay": {
+        "TP": 2,
+        "FP": 5,
+        "FN": 0,
+        "TN": 43,
+        "n": 50
+      },
+      "beta_cond_pos_vs_relay": {
+        "TP": 2,
+        "FP": 19,
+        "FN": 0,
+        "TN": 29,
+        "n": 50
+      },
+      "beta_max_dist": {
+        "0": 48,
+        "1": 1,
+        "8": 1
+      },
+      "beta_lost_dist": {
+        "0": 43,
+        "1": 1,
+        "2": 1,
+        "3": 2,
+        "5": 2,
+        "46": 1
+      },
+      "beta_cond_dist": {
+        "0": 29,
+        "1": 7,
+        "2": 2,
+        "5": 2,
+        "6": 1,
+        "8": 1,
+        "9": 2,
+        "10": 3,
+        "12": 1,
+        "16": 1,
+        "39": 1
+      },
+      "familia_nontriv_multiset": {
+        "11,8": 1,
+        "2,1": 1,
+        "7,7": 1
+      },
+      "identidad_w_beta_sin_lazos_todas": true,
+      "identidad_w_beta_con_lazos_todas": true
+    },
+    "relays": [
+      {
+        "pkg": "huggingface_hub",
+        "u": "huggingface_hub.utils._runtime",
+        "v": "huggingface_hub",
+        "saved": {
+          "C2": 11,
+          "M": 33,
+          "lado": "both",
+          "dc": 37
+        },
+        "analisis": {
+          "modo": "inducida",
+          "L": 70,
+          "M": 33,
+          "lost": 37,
+          "lado": "both",
+          "C2": 11,
+          "relay": true,
+          "familia": [
+            {
+              "w": 11,
+              "E_internal": 18,
+              "E_internal_sin_lazos": 18,
+              "beta": 8,
+              "beta_sin_lazos": 8
+            },
+            {
+              "w": 7,
+              "E_internal": 13,
+              "E_internal_sin_lazos": 13,
+              "beta": 7,
+              "beta_sin_lazos": 7
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 8,
+          "beta_max_sin_lazos": 8,
+          "beta_sum": 15,
+          "beta_lost": 46,
+          "beta_lost_componentes": 1,
+          "beta_cond": 39,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 22,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        },
+        "coincide_saved": true
+      },
+      {
+        "pkg": "pinecone",
+        "u": "pinecone.admin",
+        "v": "pinecone.admin.admin",
+        "saved": {
+          "C2": 2,
+          "M": 31,
+          "lado": "both",
+          "dc": 9
+        },
+        "analisis": {
+          "modo": "inducida",
+          "L": 40,
+          "M": 31,
+          "lost": 9,
+          "lado": "both",
+          "C2": 2,
+          "relay": true,
+          "familia": [
+            {
+              "w": 2,
+              "E_internal": 2,
+              "E_internal_sin_lazos": 2,
+              "beta": 1,
+              "beta_sin_lazos": 1
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 1,
+          "beta_max_sin_lazos": 1,
+          "beta_sum": 1,
+          "beta_lost": 1,
+          "beta_lost_componentes": 2,
+          "beta_cond": 6,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 9,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        },
+        "coincide_saved": true
+      }
+    ],
+    "registros": [
+      {
+        "pkg": "aiohttp",
+        "u": "aiohttp._websocket.reader",
+        "v": "aiohttp._websocket.reader_py",
+        "saved": {
+          "C2": 0,
+          "M": 41,
+          "lado": "both",
+          "dc": 2
+        },
+        "analisis": {
+          "modo": "inducida",
+          "L": 43,
+          "M": 41,
+          "lost": 2,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 0,
+          "beta_lost_componentes": 2,
+          "beta_cond": 0,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 3,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        },
+        "coincide_saved": true
+      },
+      {
+        "pkg": "anthropic",
+        "u": "anthropic._data",
+        "v": "anthropic._data.models_to_warn_with_thinking_enabled",
+        "saved": {
+          "C2": 0,
+          "M": 2281,
+          "lado": "both",
+          "dc": 2
+        },
+        "analisis": {
+          "modo": "inducida",
+          "L": 2283,
+          "M": 2281,
+          "lost": 2,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 0,
+          "beta_lost_componentes": 2,
+          "beta_cond": 0,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 3,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        },
+        "coincide_saved": true
+      },
+      {
+        "pkg": "anthropic",
+        "u": "anthropic.types.beta.vaults.beta_managed_agents_credential_networking_params",
+        "v": "anthropic.types.beta.vaults.beta_managed_agents_limited_credential_networking_params",
+        "saved": {
+          "C2": 0,
+          "M": 2279,
+          "lado": "both",
+          "dc": 4
+        },
+        "analisis": {
+          "modo": "inducida",
+          "L": 2283,
+          "M": 2279,
+          "lost": 4,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 0,
+          "beta_lost_componentes": 2,
+          "beta_cond": 0,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 5,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        },
+        "coincide_saved": true
+      },
+      {
+        "pkg": "anthropic",
+        "u": "anthropic.types.beta.vaults.beta_managed_agents_environment_variable_create_params",
+        "v": "anthropic.types.beta.vaults.beta_managed_agents_credential_networking_params",
+        "saved": {
+          "C2": 0,
+          "M": 2279,
+          "lado": "both",
+          "dc": 4
+        },
+        "analisis": {
+          "modo": "inducida",
+          "L": 2283,
+          "M": 2279,
+          "lost": 4,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 0,
+          "beta_lost_componentes": 2,
+          "beta_cond": 0,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 5,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        },
+        "coincide_saved": true
+      },
+      {
+        "pkg": "anthropic",
+        "u": "anthropic.types.beta.vaults.credential_create_params",
+        "v": "anthropic.types.beta.vaults.beta_managed_agents_environment_variable_create_params",
+        "saved": {
+          "C2": 0,
+          "M": 2279,
+          "lado": "both",
+          "dc": 4
+        },
+        "analisis": {
+          "modo": "inducida",
+          "L": 2283,
+          "M": 2279,
+          "lost": 4,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 0,
+          "beta_lost_componentes": 2,
+          "beta_cond": 0,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 5,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        },
+        "coincide_saved": true
+      },
+      {
+        "pkg": "celery",
+        "u": "celery.utils.dispatch",
+        "v": "celery.utils.dispatch.signal",
+        "saved": {
+          "C2": 0,
+          "M": 41,
+          "lado": "both",
+          "dc": 3
+        },
+        "analisis": {
+          "modo": "inducida",
+          "L": 44,
+          "M": 41,
+          "lost": 3,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 0,
+          "beta_lost_componentes": 2,
+          "beta_cond": 1,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 4,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        },
+        "coincide_saved": true
+      },
+      {
+        "pkg": "dagster",
+        "u": "dagster._core.run_coordinator.default_run_coordinator",
+        "v": "dagster._core.run_coordinator.sync_in_memory_run_coordinator",
+        "saved": {
+          "C2": 0,
+          "M": 508,
+          "lado": "both",
+          "dc": 2
+        },
+        "analisis": {
+          "modo": "inducida",
+          "L": 510,
+          "M": 508,
+          "lost": 2,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 0,
+          "beta_lost_componentes": 2,
+          "beta_cond": 0,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 3,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        },
+        "coincide_saved": true
+      },
+      {
+        "pkg": "dagster",
+        "u": "dagster.components.utils",
+        "v": "dagster.components.utils.translation",
+        "saved": {
+          "C2": 0,
+          "M": 508,
+          "lado": "both",
+          "dc": 2
+        },
+        "analisis": {
+          "modo": "inducida",
+          "L": 510,
+          "M": 508,
+          "lost": 2,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 0,
+          "beta_lost_componentes": 2,
+          "beta_cond": 0,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 3,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        },
+        "coincide_saved": true
+      },
+      {
+        "pkg": "databricks-sdk",
+        "u": "databricks.sdk.runtime",
+        "v": "databricks.sdk.dbutils",
+        "saved": {
+          "C2": 0,
+          "M": 4,
+          "lado": "both",
+          "dc": 4
+        },
+        "analisis": {
+          "modo": "inducida",
+          "L": 8,
+          "M": 4,
+          "lost": 4,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 0,
+          "beta_lost_componentes": 2,
+          "beta_cond": 2,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 5,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        },
+        "coincide_saved": true
+      },
+      {
+        "pkg": "dbt-core",
+        "u": "dbt.artifacts.schemas.freshness",
+        "v": "dbt.artifacts.schemas.freshness.v3.freshness",
+        "saved": {
+          "C2": 0,
+          "M": 155,
+          "lado": "both",
+          "dc": 2
+        },
+        "analisis": {
+          "modo": "inducida",
+          "L": 157,
+          "M": 155,
+          "lost": 2,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 0,
+          "beta_lost_componentes": 2,
+          "beta_cond": 0,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 3,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        },
+        "coincide_saved": true
+      },
+      {
+        "pkg": "dbt-core",
+        "u": "dbt.artifacts.schemas.manifest",
+        "v": "dbt.artifacts.schemas.manifest.v12.manifest",
+        "saved": {
+          "C2": 0,
+          "M": 153,
+          "lado": "both",
+          "dc": 4
+        },
+        "analisis": {
+          "modo": "inducida",
+          "L": 157,
+          "M": 153,
+          "lost": 4,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 0,
+          "beta_lost_componentes": 2,
+          "beta_cond": 1,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 5,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        },
+        "coincide_saved": true
+      },
+      {
+        "pkg": "dbt-core",
+        "u": "dbt.artifacts.schemas.run",
+        "v": "dbt.artifacts.schemas.run.v5.run",
+        "saved": {
+          "C2": 0,
+          "M": 155,
+          "lado": "both",
+          "dc": 2
+        },
+        "analisis": {
+          "modo": "inducida",
+          "L": 157,
+          "M": 155,
+          "lost": 2,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 0,
+          "beta_lost_componentes": 2,
+          "beta_cond": 0,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 3,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        },
+        "coincide_saved": true
+      },
+      {
+        "pkg": "dbt-core",
+        "u": "dbt.artifacts.schemas.upgrades",
+        "v": "dbt.artifacts.schemas.upgrades.upgrade_manifest_dbt_version",
+        "saved": {
+          "C2": 0,
+          "M": 155,
+          "lado": "both",
+          "dc": 2
+        },
+        "analisis": {
+          "modo": "inducida",
+          "L": 157,
+          "M": 155,
+          "lost": 2,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 0,
+          "beta_lost_componentes": 2,
+          "beta_cond": 0,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 3,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        },
+        "coincide_saved": true
+      },
+      {
+        "pkg": "dbt-core",
+        "u": "dbt.plugins",
+        "v": "dbt.plugins.manager",
+        "saved": {
+          "C2": 0,
+          "M": 154,
+          "lado": "both",
+          "dc": 3
+        },
+        "analisis": {
+          "modo": "inducida",
+          "L": 157,
+          "M": 154,
+          "lost": 3,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 0,
+          "beta_lost_componentes": 2,
+          "beta_cond": 1,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 4,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        },
+        "coincide_saved": true
+      },
+      {
+        "pkg": "dbt-core",
+        "u": "dbt.utils",
+        "v": "dbt.utils.utils",
+        "saved": {
+          "C2": 0,
+          "M": 155,
+          "lado": "both",
+          "dc": 2
+        },
+        "analisis": {
+          "modo": "inducida",
+          "L": 157,
+          "M": 155,
+          "lost": 2,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 0,
+          "beta_lost_componentes": 2,
+          "beta_cond": 0,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 3,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        },
+        "coincide_saved": true
+      },
+      {
+        "pkg": "gradio",
+        "u": "gradio.cli",
+        "v": "gradio.cli.cli",
+        "saved": {
+          "C2": 0,
+          "M": 114,
+          "lado": "both",
+          "dc": 4
+        },
+        "analisis": {
+          "modo": "inducida",
+          "L": 118,
+          "M": 114,
+          "lost": 4,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 0,
+          "beta_lost_componentes": 2,
+          "beta_cond": 1,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 5,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        },
+        "coincide_saved": true
+      },
+      {
+        "pkg": "gradio",
+        "u": "gradio.pipelines",
+        "v": "gradio.pipelines_utils",
+        "saved": {
+          "C2": 0,
+          "M": 116,
+          "lado": "both",
+          "dc": 2
+        },
+        "analisis": {
+          "modo": "inducida",
+          "L": 118,
+          "M": 116,
+          "lost": 2,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 0,
+          "beta_lost_componentes": 2,
+          "beta_cond": 0,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 3,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        },
+        "coincide_saved": true
+      },
+      {
+        "pkg": "huggingface_hub",
+        "u": "huggingface_hub.utils._runtime",
+        "v": "huggingface_hub",
+        "saved": {
+          "C2": 11,
+          "M": 33,
+          "lado": "both",
+          "dc": 37
+        },
+        "analisis": {
+          "modo": "inducida",
+          "L": 70,
+          "M": 33,
+          "lost": 37,
+          "lado": "both",
+          "C2": 11,
+          "relay": true,
+          "familia": [
+            {
+              "w": 11,
+              "E_internal": 18,
+              "E_internal_sin_lazos": 18,
+              "beta": 8,
+              "beta_sin_lazos": 8
+            },
+            {
+              "w": 7,
+              "E_internal": 13,
+              "E_internal_sin_lazos": 13,
+              "beta": 7,
+              "beta_sin_lazos": 7
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 8,
+          "beta_max_sin_lazos": 8,
+          "beta_sum": 15,
+          "beta_lost": 46,
+          "beta_lost_componentes": 1,
+          "beta_cond": 39,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 22,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        },
+        "coincide_saved": true
+      },
+      {
+        "pkg": "jupyter_server",
+        "u": "jupyter_server.services.contents.manager",
+        "v": "jupyter_server.files.handlers",
+        "saved": {
+          "C2": 0,
+          "M": 15,
+          "lado": "both",
+          "dc": 2
+        },
+        "analisis": {
+          "modo": "inducida",
+          "L": 17,
+          "M": 15,
+          "lost": 2,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 0,
+          "beta_lost_componentes": 2,
+          "beta_cond": 0,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 3,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        },
+        "coincide_saved": true
+      },
+      {
+        "pkg": "jupyter_server",
+        "u": "jupyter_server.services.kernels.connection.channels",
+        "v": "jupyter_server.services.kernels.websocket",
+        "saved": {
+          "C2": 0,
+          "M": 14,
+          "lado": "both",
+          "dc": 3
+        },
+        "analisis": {
+          "modo": "inducida",
+          "L": 17,
+          "M": 14,
+          "lost": 3,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 0,
+          "beta_lost_componentes": 2,
+          "beta_cond": 1,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 4,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        },
+        "coincide_saved": true
+      },
+      {
+        "pkg": "mlflow",
+        "u": "mlflow.genai.skill_content.fetchers.oci",
+        "v": "mlflow.genai.skill_content.fetchers.zip",
+        "saved": {
+          "C2": 0,
+          "M": 617,
+          "lado": "both",
+          "dc": 2
+        },
+        "analisis": {
+          "modo": "inducida",
+          "L": 619,
+          "M": 617,
+          "lost": 2,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 0,
+          "beta_lost_componentes": 2,
+          "beta_cond": 0,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 3,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        },
+        "coincide_saved": true
+      },
+      {
+        "pkg": "mlflow",
+        "u": "mlflow.projects.backend.loader",
+        "v": "mlflow.projects.backend.local",
+        "saved": {
+          "C2": 0,
+          "M": 616,
+          "lado": "both",
+          "dc": 3
+        },
+        "analisis": {
+          "modo": "inducida",
+          "L": 619,
+          "M": 616,
+          "lost": 3,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 0,
+          "beta_lost_componentes": 2,
+          "beta_cond": 1,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 4,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        },
+        "coincide_saved": true
+      },
+      {
+        "pkg": "mlflow",
+        "u": "mlflow.pytest",
+        "v": "mlflow.pytest.decorator",
+        "saved": {
+          "C2": 0,
+          "M": 617,
+          "lado": "both",
+          "dc": 2
+        },
+        "analisis": {
+          "modo": "inducida",
+          "L": 619,
+          "M": 617,
+          "lost": 2,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 0,
+          "beta_lost_componentes": 2,
+          "beta_cond": 0,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 3,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        },
+        "coincide_saved": true
+      },
+      {
+        "pkg": "mlflow",
+        "u": "mlflow.store.tracking.gateway",
+        "v": "mlflow.store.tracking.gateway.abstract_mixin",
+        "saved": {
+          "C2": 0,
+          "M": 617,
+          "lado": "both",
+          "dc": 2
+        },
+        "analisis": {
+          "modo": "inducida",
+          "L": 619,
+          "M": 617,
+          "lost": 2,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 0,
+          "beta_lost_componentes": 2,
+          "beta_cond": 0,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 3,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        },
+        "coincide_saved": true
+      },
+      {
+        "pkg": "mlflow",
+        "u": "mlflow.store.tracking.skill_registry",
+        "v": "mlflow.store.tracking.skill_registry.abstract_mixin",
+        "saved": {
+          "C2": 0,
+          "M": 617,
+          "lado": "both",
+          "dc": 2
+        },
+        "analisis": {
+          "modo": "inducida",
+          "L": 619,
+          "M": 617,
+          "lost": 2,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 0,
+          "beta_lost_componentes": 2,
+          "beta_cond": 0,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 3,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        },
+        "coincide_saved": true
+      },
+      {
+        "pkg": "mlflow",
+        "u": "mlflow.tracing.display",
+        "v": "mlflow.tracing.display.display_handler",
+        "saved": {
+          "C2": 0,
+          "M": 617,
+          "lado": "both",
+          "dc": 2
+        },
+        "analisis": {
+          "modo": "inducida",
+          "L": 619,
+          "M": 617,
+          "lost": 2,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 0,
+          "beta_lost_componentes": 2,
+          "beta_cond": 0,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 3,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        },
+        "coincide_saved": true
+      },
+      {
+        "pkg": "nbconvert",
+        "u": "nbconvert.preprocessors",
+        "v": "nbconvert.preprocessors.coalescestreams",
+        "saved": {
+          "C2": 0,
+          "M": 0,
+          "lado": "both",
+          "dc": 2
+        },
+        "analisis": {
+          "modo": "inducida",
+          "L": 2,
+          "M": 0,
+          "lost": 2,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 0,
+          "beta_lost_componentes": 1,
+          "beta_cond": 0,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 2,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        },
+        "coincide_saved": true
+      },
+      {
+        "pkg": "nbconvert",
+        "u": "nbconvert.preprocessors.coalescestreams",
+        "v": "nbconvert.preprocessors",
+        "saved": {
+          "C2": 0,
+          "M": 0,
+          "lado": "both",
+          "dc": 2
+        },
+        "analisis": {
+          "modo": "inducida",
+          "L": 2,
+          "M": 0,
+          "lost": 2,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 0,
+          "beta_lost_componentes": 1,
+          "beta_cond": 0,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 2,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        },
+        "coincide_saved": true
+      },
+      {
+        "pkg": "openai",
+        "u": "openai.lib.streaming",
+        "v": "openai.lib.streaming._assistants",
+        "saved": {
+          "C2": 0,
+          "M": 1420,
+          "lado": "both",
+          "dc": 12
+        },
+        "analisis": {
+          "modo": "inducida",
+          "L": 1432,
+          "M": 1420,
+          "lost": 12,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 0,
+          "beta_lost_componentes": 2,
+          "beta_cond": 10,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 13,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        },
+        "coincide_saved": true
+      },
+      {
+        "pkg": "openai",
+        "u": "openai.lib.streaming.agents",
+        "v": "openai.lib.streaming.agents._streams",
+        "saved": {
+          "C2": 0,
+          "M": 1430,
+          "lado": "both",
+          "dc": 2
+        },
+        "analisis": {
+          "modo": "inducida",
+          "L": 1432,
+          "M": 1430,
+          "lost": 2,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 0,
+          "beta_lost_componentes": 2,
+          "beta_cond": 0,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 3,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        },
+        "coincide_saved": true
+      },
+      {
+        "pkg": "openai",
+        "u": "openai.types.beta.agents.vaults.credential_auth_create_param",
+        "v": "openai.types.beta.agents.vaults.credential_networking_param",
+        "saved": {
+          "C2": 0,
+          "M": 1429,
+          "lado": "both",
+          "dc": 3
+        },
+        "analisis": {
+          "modo": "inducida",
+          "L": 1432,
+          "M": 1429,
+          "lost": 3,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 0,
+          "beta_lost_componentes": 2,
+          "beta_cond": 1,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 4,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        },
+        "coincide_saved": true
+      },
+      {
+        "pkg": "openai",
+        "u": "openai.types.fine_tuning.alpha.grader_validate_params",
+        "v": "openai.types.graders.multi_grader_param",
+        "saved": {
+          "C2": 0,
+          "M": 1429,
+          "lado": "both",
+          "dc": 3
+        },
+        "analisis": {
+          "modo": "inducida",
+          "L": 1432,
+          "M": 1429,
+          "lost": 3,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 0,
+          "beta_lost_componentes": 2,
+          "beta_cond": 0,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 4,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        },
+        "coincide_saved": true
+      },
+      {
+        "pkg": "openai",
+        "u": "openai.types.graders.multi_grader_param",
+        "v": "openai.types.graders.label_model_grader_param",
+        "saved": {
+          "C2": 0,
+          "M": 1429,
+          "lado": "both",
+          "dc": 3
+        },
+        "analisis": {
+          "modo": "inducida",
+          "L": 1432,
+          "M": 1429,
+          "lost": 3,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 0,
+          "beta_lost_componentes": 2,
+          "beta_cond": 0,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 4,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        },
+        "coincide_saved": true
+      },
+      {
+        "pkg": "openai",
+        "u": "openai.types.live.client_config_param",
+        "v": "openai.types.live.data_channel_config_param",
+        "saved": {
+          "C2": 0,
+          "M": 1430,
+          "lado": "both",
+          "dc": 2
+        },
+        "analisis": {
+          "modo": "inducida",
+          "L": 1432,
+          "M": 1430,
+          "lost": 2,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 0,
+          "beta_lost_componentes": 2,
+          "beta_cond": 0,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 3,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        },
+        "coincide_saved": true
+      },
+      {
+        "pkg": "pinecone",
+        "u": "pinecone.admin",
+        "v": "pinecone.admin.admin",
+        "saved": {
+          "C2": 2,
+          "M": 31,
+          "lado": "both",
+          "dc": 9
+        },
+        "analisis": {
+          "modo": "inducida",
+          "L": 40,
+          "M": 31,
+          "lost": 9,
+          "lado": "both",
+          "C2": 2,
+          "relay": true,
+          "familia": [
+            {
+              "w": 2,
+              "E_internal": 2,
+              "E_internal_sin_lazos": 2,
+              "beta": 1,
+              "beta_sin_lazos": 1
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 1,
+          "beta_max_sin_lazos": 1,
+          "beta_sum": 1,
+          "beta_lost": 1,
+          "beta_lost_componentes": 2,
+          "beta_cond": 6,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 9,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        },
+        "coincide_saved": true
+      },
+      {
+        "pkg": "pinecone",
+        "u": "pinecone.models.assistant.model",
+        "v": "pinecone.models.assistant._legacy_methods",
+        "saved": {
+          "C2": 0,
+          "M": 34,
+          "lado": "both",
+          "dc": 6
+        },
+        "analisis": {
+          "modo": "inducida",
+          "L": 40,
+          "M": 34,
+          "lost": 6,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 3,
+          "beta_lost_componentes": 1,
+          "beta_cond": 8,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 7,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        },
+        "coincide_saved": true
+      },
+      {
+        "pkg": "prefect",
+        "u": "prefect.runner",
+        "v": "prefect.runner.runner",
+        "saved": {
+          "C2": 0,
+          "M": 300,
+          "lado": "both",
+          "dc": 8
+        },
+        "analisis": {
+          "modo": "inducida",
+          "L": 308,
+          "M": 300,
+          "lost": 8,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 2,
+          "beta_lost_componentes": 1,
+          "beta_cond": 9,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 9,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        },
+        "coincide_saved": true
+      },
+      {
+        "pkg": "prefect",
+        "u": "prefect.server.api",
+        "v": "prefect.server.api.concurrency_limits_v2",
+        "saved": {
+          "C2": 0,
+          "M": 306,
+          "lado": "both",
+          "dc": 2
+        },
+        "analisis": {
+          "modo": "inducida",
+          "L": 308,
+          "M": 306,
+          "lost": 2,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 0,
+          "beta_lost_componentes": 2,
+          "beta_cond": 0,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 3,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        },
+        "coincide_saved": true
+      },
+      {
+        "pkg": "prefect",
+        "u": "prefect.server.utilities.encryption",
+        "v": "prefect.server.models.configuration",
+        "saved": {
+          "C2": 0,
+          "M": 306,
+          "lado": "both",
+          "dc": 2
+        },
+        "analisis": {
+          "modo": "inducida",
+          "L": 308,
+          "M": 306,
+          "lost": 2,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 0,
+          "beta_lost_componentes": 2,
+          "beta_cond": 0,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 3,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        },
+        "coincide_saved": true
+      },
+      {
+        "pkg": "prefect",
+        "u": "prefect.settings.models.server",
+        "v": "prefect.settings.models.server.root",
+        "saved": {
+          "C2": 0,
+          "M": 294,
+          "lado": "both",
+          "dc": 14
+        },
+        "analisis": {
+          "modo": "inducida",
+          "L": 308,
+          "M": 294,
+          "lost": 14,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 0,
+          "beta_lost_componentes": 2,
+          "beta_cond": 12,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 15,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        },
+        "coincide_saved": true
+      },
+      {
+        "pkg": "tokenizers",
+        "u": "tokenizers",
+        "v": "tokenizers.implementations",
+        "saved": {
+          "C2": 0,
+          "M": 0,
+          "lado": "both",
+          "dc": 8
+        },
+        "analisis": {
+          "modo": "inducida",
+          "L": 8,
+          "M": 0,
+          "lost": 8,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 5,
+          "beta_lost_componentes": 1,
+          "beta_cond": 5,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 8,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        },
+        "coincide_saved": true
+      },
+      {
+        "pkg": "tokenizers",
+        "u": "tokenizers.implementations.base_tokenizer",
+        "v": "tokenizers",
+        "saved": {
+          "C2": 0,
+          "M": 0,
+          "lado": "both",
+          "dc": 8
+        },
+        "analisis": {
+          "modo": "inducida",
+          "L": 8,
+          "M": 0,
+          "lost": 8,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 5,
+          "beta_lost_componentes": 1,
+          "beta_cond": 5,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 8,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        },
+        "coincide_saved": true
+      },
+      {
+        "pkg": "twilio",
+        "u": "twilio.rest.knowledge",
+        "v": "twilio.rest.knowledge.KnowledgeBase",
+        "saved": {
+          "C2": 0,
+          "M": 720,
+          "lado": "both",
+          "dc": 12
+        },
+        "analisis": {
+          "modo": "inducida",
+          "L": 732,
+          "M": 720,
+          "lost": 12,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 0,
+          "beta_lost_componentes": 2,
+          "beta_cond": 10,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 13,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        },
+        "coincide_saved": true
+      },
+      {
+        "pkg": "twilio",
+        "u": "twilio.rest.marketplace",
+        "v": "twilio.rest.marketplace.MarketplaceBase",
+        "saved": {
+          "C2": 0,
+          "M": 721,
+          "lado": "both",
+          "dc": 11
+        },
+        "analisis": {
+          "modo": "inducida",
+          "L": 732,
+          "M": 721,
+          "lost": 11,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 0,
+          "beta_lost_componentes": 2,
+          "beta_cond": 9,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 12,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        },
+        "coincide_saved": true
+      },
+      {
+        "pkg": "twilio",
+        "u": "twilio.rest.memory",
+        "v": "twilio.rest.memory.MemoryBase",
+        "saved": {
+          "C2": 0,
+          "M": 714,
+          "lado": "both",
+          "dc": 18
+        },
+        "analisis": {
+          "modo": "inducida",
+          "L": 732,
+          "M": 714,
+          "lost": 18,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 0,
+          "beta_lost_componentes": 2,
+          "beta_cond": 16,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 19,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        },
+        "coincide_saved": true
+      },
+      {
+        "pkg": "wandb",
+        "u": "wandb.analytics",
+        "v": "wandb.analytics.opentelemetry",
+        "saved": {
+          "C2": 0,
+          "M": 217,
+          "lado": "both",
+          "dc": 2
+        },
+        "analisis": {
+          "modo": "inducida",
+          "L": 219,
+          "M": 217,
+          "lost": 2,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 0,
+          "beta_lost_componentes": 2,
+          "beta_cond": 0,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 3,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        },
+        "coincide_saved": true
+      },
+      {
+        "pkg": "wandb",
+        "u": "wandb.sdk.artifacts._models",
+        "v": "wandb.sdk.artifacts._models.artifact_collection",
+        "saved": {
+          "C2": 0,
+          "M": 217,
+          "lado": "both",
+          "dc": 2
+        },
+        "analisis": {
+          "modo": "inducida",
+          "L": 219,
+          "M": 217,
+          "lost": 2,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 0,
+          "beta_lost_componentes": 2,
+          "beta_cond": 0,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 3,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        },
+        "coincide_saved": true
+      },
+      {
+        "pkg": "wandb",
+        "u": "wandb.sdk.artifacts.storage_policies",
+        "v": "wandb.sdk.artifacts.storage_policies.wandb_storage_policy",
+        "saved": {
+          "C2": 0,
+          "M": 215,
+          "lado": "both",
+          "dc": 4
+        },
+        "analisis": {
+          "modo": "inducida",
+          "L": 219,
+          "M": 215,
+          "lost": 4,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 0,
+          "beta_lost_componentes": 2,
+          "beta_cond": 2,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 5,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        },
+        "coincide_saved": true
+      },
+      {
+        "pkg": "wandb",
+        "u": "wandb.sdk.data_types.eval_table",
+        "v": "wandb.sdk.data_types.eval_table.eval_table",
+        "saved": {
+          "C2": 0,
+          "M": 208,
+          "lado": "both",
+          "dc": 11
+        },
+        "analisis": {
+          "modo": "inducida",
+          "L": 219,
+          "M": 208,
+          "lost": 11,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 3,
+          "beta_lost_componentes": 2,
+          "beta_cond": 10,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 12,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        },
+        "coincide_saved": true
+      },
+      {
+        "pkg": "wandb",
+        "u": "wandb.sdk.launch.sweeps",
+        "v": "wandb.sdk.launch.sweeps.scheduler_sweep",
+        "saved": {
+          "C2": 0,
+          "M": 217,
+          "lado": "both",
+          "dc": 2
+        },
+        "analisis": {
+          "modo": "inducida",
+          "L": 219,
+          "M": 217,
+          "lost": 2,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 0,
+          "beta_lost_componentes": 2,
+          "beta_cond": 0,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 3,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        },
+        "coincide_saved": true
+      }
+    ]
+  },
+  "pypi_primaria6_both": {
+    "resumen_saved_global": {
+      "n": 6,
+      "relays": 4,
+      "terminal": 2,
+      "beta_max_pos_vs_relay": {
+        "TP": 4,
+        "FP": 0,
+        "FN": 0,
+        "TN": 2,
+        "n": 6
+      },
+      "beta_max_sin_lazos_pos_vs_relay": {
+        "TP": 4,
+        "FP": 0,
+        "FN": 0,
+        "TN": 2,
+        "n": 6
+      },
+      "beta_lost_pos_vs_relay": {
+        "TP": 4,
+        "FP": 0,
+        "FN": 0,
+        "TN": 2,
+        "n": 6
+      },
+      "beta_cond_pos_vs_relay": {
+        "TP": 4,
+        "FP": 1,
+        "FN": 0,
+        "TN": 1,
+        "n": 6
+      },
+      "beta_max_dist": {
+        "0": 2,
+        "1": 2,
+        "3": 1,
+        "8": 1
+      },
+      "beta_lost_dist": {
+        "0": 2,
+        "5": 3,
+        "57": 1
+      },
+      "beta_cond_dist": {
+        "0": 1,
+        "2": 2,
+        "3": 2,
+        "32": 1
+      },
+      "familia_nontriv_multiset": {
+        "2,1": 2,
+        "3,3": 1,
+        "8,8": 1
+      },
+      "identidad_w_beta_sin_lazos_todas": true,
+      "identidad_w_beta_con_lazos_todas": true
+    },
+    "resumen_inducida": {
+      "n": 6,
+      "relays": 0,
+      "terminal": 6,
+      "beta_max_pos_vs_relay": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 0,
+        "TN": 6,
+        "n": 6
+      },
+      "beta_max_sin_lazos_pos_vs_relay": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 0,
+        "TN": 6,
+        "n": 6
+      },
+      "beta_lost_pos_vs_relay": {
+        "TP": 0,
+        "FP": 2,
+        "FN": 0,
+        "TN": 4,
+        "n": 6
+      },
+      "beta_cond_pos_vs_relay": {
+        "TP": 0,
+        "FP": 5,
+        "FN": 0,
+        "TN": 1,
+        "n": 6
+      },
+      "beta_max_dist": {
+        "0": 6
+      },
+      "beta_lost_dist": {
+        "0": 4,
+        "2": 1,
+        "18": 1
+      },
+      "beta_cond_dist": {
+        "0": 1,
+        "2": 2,
+        "3": 2,
+        "32": 1
+      },
+      "familia_nontriv_multiset": {},
+      "identidad_w_beta_sin_lazos_todas": true,
+      "identidad_w_beta_con_lazos_todas": true
+    },
+    "resumen_inducida_both": {
+      "n": 3,
+      "relays": 0,
+      "terminal": 3,
+      "beta_max_pos_vs_relay": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 0,
+        "TN": 3,
+        "n": 3
+      },
+      "beta_max_sin_lazos_pos_vs_relay": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 0,
+        "TN": 3,
+        "n": 3
+      },
+      "beta_lost_pos_vs_relay": {
+        "TP": 0,
+        "FP": 1,
+        "FN": 0,
+        "TN": 2,
+        "n": 3
+      },
+      "beta_cond_pos_vs_relay": {
+        "TP": 0,
+        "FP": 2,
+        "FN": 0,
+        "TN": 1,
+        "n": 3
+      },
+      "beta_max_dist": {
+        "0": 3
+      },
+      "beta_lost_dist": {
+        "0": 2,
+        "18": 1
+      },
+      "beta_cond_dist": {
+        "0": 1,
+        "2": 1,
+        "32": 1
+      },
+      "familia_nontriv_multiset": {},
+      "identidad_w_beta_sin_lazos_todas": true,
+      "identidad_w_beta_con_lazos_todas": true
+    },
+    "reclasificados_fuera_de_both": [
+      {
+        "pkg": "joblib",
+        "u": "joblib._memmapping_reducer",
+        "v": "joblib.numpy_pickle",
+        "lado_inducida": "forward_only",
+        "C2_inducida": 0
+      },
+      {
+        "pkg": "joblib",
+        "u": "joblib.backports",
+        "v": "joblib._memmapping_reducer",
+        "lado_inducida": "return_only",
+        "C2_inducida": 0
+      },
+      {
+        "pkg": "joblib",
+        "u": "joblib.compressor",
+        "v": "joblib.backports",
+        "lado_inducida": "return_only",
+        "C2_inducida": 0
+      }
+    ],
+    "registros": [
+      {
+        "pkg": "coverage",
+        "u": "coverage.data",
+        "v": "coverage.sqldata",
+        "saved": {
+          "C2": 0,
+          "M": 18,
+          "lado": "both",
+          "dc": 4
+        },
+        "global": {
+          "modo": "global",
+          "L": 22,
+          "M": 18,
+          "lost": 4,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 0,
+          "beta_lost_componentes": 2,
+          "beta_cond": 2,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 5,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        },
+        "inducida": {
+          "modo": "inducida",
+          "L": 22,
+          "M": 18,
+          "lost": 4,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 0,
+          "beta_lost_componentes": 2,
+          "beta_cond": 2,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 5,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        },
+        "global_coincide_saved": true
+      },
+      {
+        "pkg": "dynaconf",
+        "u": "dynaconf.vendor.ruamel.yaml.compat",
+        "v": "dynaconf.vendor.ruamel.yaml",
+        "saved": {
+          "C2": 8,
+          "M": 16,
+          "lado": "both",
+          "dc": 23
+        },
+        "global": {
+          "modo": "global",
+          "L": 23,
+          "M": 16,
+          "lost": 23,
+          "lado": "both",
+          "C2": 8,
+          "relay": true,
+          "familia": [
+            {
+              "w": 8,
+              "E_internal": 15,
+              "E_internal_sin_lazos": 15,
+              "beta": 8,
+              "beta_sin_lazos": 8
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 8,
+          "beta_max_sin_lazos": 8,
+          "beta_sum": 8,
+          "beta_lost": 57,
+          "beta_lost_componentes": 1,
+          "beta_cond": 32,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 16,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        },
+        "inducida": {
+          "modo": "inducida",
+          "L": 23,
+          "M": 8,
+          "lost": 15,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 18,
+          "beta_lost_componentes": 1,
+          "beta_cond": 32,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 16,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        },
+        "global_coincide_saved": true
+      },
+      {
+        "pkg": "joblib",
+        "u": "joblib._memmapping_reducer",
+        "v": "joblib.numpy_pickle",
+        "saved": {
+          "C2": 2,
+          "M": 3,
+          "lado": "both",
+          "dc": 6
+        },
+        "global": {
+          "modo": "global",
+          "L": 6,
+          "M": 3,
+          "lost": 6,
+          "lado": "both",
+          "C2": 2,
+          "relay": true,
+          "familia": [
+            {
+              "w": 2,
+              "E_internal": 2,
+              "E_internal_sin_lazos": 2,
+              "beta": 1,
+              "beta_sin_lazos": 1
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 1,
+          "beta_max_sin_lazos": 1,
+          "beta_sum": 1,
+          "beta_lost": 5,
+          "beta_lost_componentes": 1,
+          "beta_cond": 3,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 5,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        },
+        "inducida": {
+          "modo": "inducida",
+          "L": 6,
+          "M": 2,
+          "lost": 4,
+          "lado": "forward_only",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 2,
+          "beta_lost_componentes": 1,
+          "beta_cond": 3,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 5,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        },
+        "global_coincide_saved": true
+      },
+      {
+        "pkg": "joblib",
+        "u": "joblib.backports",
+        "v": "joblib._memmapping_reducer",
+        "saved": {
+          "C2": 2,
+          "M": 3,
+          "lado": "both",
+          "dc": 6
+        },
+        "global": {
+          "modo": "global",
+          "L": 6,
+          "M": 3,
+          "lost": 6,
+          "lado": "both",
+          "C2": 2,
+          "relay": true,
+          "familia": [
+            {
+              "w": 2,
+              "E_internal": 2,
+              "E_internal_sin_lazos": 2,
+              "beta": 1,
+              "beta_sin_lazos": 1
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 1,
+          "beta_max_sin_lazos": 1,
+          "beta_sum": 1,
+          "beta_lost": 5,
+          "beta_lost_componentes": 1,
+          "beta_cond": 3,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 5,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        },
+        "inducida": {
+          "modo": "inducida",
+          "L": 6,
+          "M": 2,
+          "lost": 4,
+          "lado": "return_only",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 0,
+          "beta_lost_componentes": 1,
+          "beta_cond": 3,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 5,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        },
+        "global_coincide_saved": true
+      },
+      {
+        "pkg": "joblib",
+        "u": "joblib.compressor",
+        "v": "joblib.backports",
+        "saved": {
+          "C2": 3,
+          "M": 3,
+          "lado": "both",
+          "dc": 6
+        },
+        "global": {
+          "modo": "global",
+          "L": 6,
+          "M": 3,
+          "lost": 6,
+          "lado": "both",
+          "C2": 3,
+          "relay": true,
+          "familia": [
+            {
+              "w": 3,
+              "E_internal": 5,
+              "E_internal_sin_lazos": 5,
+              "beta": 3,
+              "beta_sin_lazos": 3
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 3,
+          "beta_max_sin_lazos": 3,
+          "beta_sum": 3,
+          "beta_lost": 5,
+          "beta_lost_componentes": 1,
+          "beta_cond": 2,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 4,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        },
+        "inducida": {
+          "modo": "inducida",
+          "L": 6,
+          "M": 3,
+          "lost": 3,
+          "lado": "return_only",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 0,
+          "beta_lost_componentes": 1,
+          "beta_cond": 2,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 4,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        },
+        "global_coincide_saved": true
+      },
+      {
+        "pkg": "prompt-toolkit",
+        "u": "prompt_toolkit.styles",
+        "v": "prompt_toolkit.styles.style_transformation",
+        "saved": {
+          "C2": 0,
+          "M": 96,
+          "lado": "both",
+          "dc": 2
+        },
+        "global": {
+          "modo": "global",
+          "L": 98,
+          "M": 96,
+          "lost": 2,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 0,
+          "beta_lost_componentes": 2,
+          "beta_cond": 0,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 3,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        },
+        "inducida": {
+          "modo": "inducida",
+          "L": 98,
+          "M": 96,
+          "lost": 2,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 0,
+          "beta_lost_componentes": 2,
+          "beta_cond": 0,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 3,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        },
+        "global_coincide_saved": true
+      }
+    ]
+  },
+  "pypi_90_both_inducidos": {
+    "resumen": {
+      "n": 44,
+      "relays": 2,
+      "terminal": 42,
+      "beta_max_pos_vs_relay": {
+        "TP": 2,
+        "FP": 2,
+        "FN": 0,
+        "TN": 40,
+        "n": 44
+      },
+      "beta_max_sin_lazos_pos_vs_relay": {
+        "TP": 2,
+        "FP": 0,
+        "FN": 0,
+        "TN": 42,
+        "n": 44
+      },
+      "beta_lost_pos_vs_relay": {
+        "TP": 2,
+        "FP": 11,
+        "FN": 0,
+        "TN": 31,
+        "n": 44
+      },
+      "beta_cond_pos_vs_relay": {
+        "TP": 2,
+        "FP": 11,
+        "FN": 0,
+        "TN": 31,
+        "n": 44
+      },
+      "beta_max_dist": {
+        "0": 40,
+        "1": 2,
+        "5": 1,
+        "6": 1
+      },
+      "beta_lost_dist": {
+        "0": 31,
+        "1": 6,
+        "2": 1,
+        "3": 1,
+        "4": 1,
+        "6": 1,
+        "8": 2,
+        "18": 1
+      },
+      "beta_cond_dist": {
+        "0": 31,
+        "1": 5,
+        "2": 2,
+        "3": 2,
+        "4": 1,
+        "7": 1,
+        "12": 1,
+        "32": 1
+      },
+      "familia_nontriv_multiset": {
+        "4,5": 1,
+        "5,6": 1
+      },
+      "identidad_w_beta_sin_lazos_todas": true,
+      "identidad_w_beta_con_lazos_todas": false
+    },
+    "registros": [
+      {
+        "pkg": "aiosqlite",
+        "u": "aiosqlite.cursor",
+        "v": "aiosqlite.core",
+        "analisis": {
+          "modo": "inducida",
+          "L": 3,
+          "M": 0,
+          "lost": 3,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 1,
+          "beta_lost_componentes": 1,
+          "beta_cond": 1,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 3,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        }
+      },
+      {
+        "pkg": "charset-normalizer",
+        "u": "charset_normalizer.cd",
+        "v": "charset_normalizer.models",
+        "analisis": {
+          "modo": "inducida",
+          "L": 2,
+          "M": 0,
+          "lost": 2,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 0,
+          "beta_lost_componentes": 1,
+          "beta_cond": 0,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 2,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        }
+      },
+      {
+        "pkg": "charset-normalizer",
+        "u": "charset_normalizer.models",
+        "v": "charset_normalizer.cd",
+        "analisis": {
+          "modo": "inducida",
+          "L": 2,
+          "M": 0,
+          "lost": 2,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 0,
+          "beta_lost_componentes": 1,
+          "beta_cond": 0,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 2,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        }
+      },
+      {
+        "pkg": "coverage",
+        "u": "coverage.data",
+        "v": "coverage.sqldata",
+        "analisis": {
+          "modo": "inducida",
+          "L": 22,
+          "M": 18,
+          "lost": 4,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 0,
+          "beta_lost_componentes": 2,
+          "beta_cond": 2,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 5,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        }
+      },
+      {
+        "pkg": "dynaconf",
+        "u": "dynaconf.vendor.ruamel.yaml.compat",
+        "v": "dynaconf.vendor.ruamel.yaml",
+        "analisis": {
+          "modo": "inducida",
+          "L": 23,
+          "M": 8,
+          "lost": 15,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 18,
+          "beta_lost_componentes": 1,
+          "beta_cond": 32,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 16,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        }
+      },
+      {
+        "pkg": "factory-boy",
+        "u": "factory.base",
+        "v": "factory.declarations",
+        "analisis": {
+          "modo": "inducida",
+          "L": 2,
+          "M": 0,
+          "lost": 2,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 0,
+          "beta_lost_componentes": 1,
+          "beta_cond": 0,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 2,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        }
+      },
+      {
+        "pkg": "factory-boy",
+        "u": "factory.declarations",
+        "v": "factory.base",
+        "analisis": {
+          "modo": "inducida",
+          "L": 2,
+          "M": 0,
+          "lost": 2,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 0,
+          "beta_lost_componentes": 1,
+          "beta_cond": 0,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 2,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        }
+      },
+      {
+        "pkg": "funcy",
+        "u": "funcy._inspect",
+        "v": "funcy.decorators",
+        "analisis": {
+          "modo": "inducida",
+          "L": 4,
+          "M": 0,
+          "lost": 4,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 0,
+          "beta_lost_componentes": 1,
+          "beta_cond": 0,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 4,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        }
+      },
+      {
+        "pkg": "funcy",
+        "u": "funcy.colls",
+        "v": "funcy.funcs",
+        "analisis": {
+          "modo": "inducida",
+          "L": 4,
+          "M": 0,
+          "lost": 4,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 0,
+          "beta_lost_componentes": 1,
+          "beta_cond": 0,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 4,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        }
+      },
+      {
+        "pkg": "funcy",
+        "u": "funcy.decorators",
+        "v": "funcy.colls",
+        "analisis": {
+          "modo": "inducida",
+          "L": 4,
+          "M": 0,
+          "lost": 4,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 0,
+          "beta_lost_componentes": 1,
+          "beta_cond": 0,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 4,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        }
+      },
+      {
+        "pkg": "funcy",
+        "u": "funcy.funcs",
+        "v": "funcy._inspect",
+        "analisis": {
+          "modo": "inducida",
+          "L": 4,
+          "M": 0,
+          "lost": 4,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 0,
+          "beta_lost_componentes": 1,
+          "beta_cond": 0,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 4,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        }
+      },
+      {
+        "pkg": "gunicorn",
+        "u": "gunicorn.app.pasterapp",
+        "v": "gunicorn.app.wsgiapp",
+        "analisis": {
+          "modo": "inducida",
+          "L": 2,
+          "M": 0,
+          "lost": 2,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 1,
+              "E_internal_sin_lazos": 0,
+              "beta": 1,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 1,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 1,
+          "beta_lost": 1,
+          "beta_lost_componentes": 1,
+          "beta_cond": 0,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 2,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": false,
+          "ley_direccion_ok": true
+        }
+      },
+      {
+        "pkg": "gunicorn",
+        "u": "gunicorn.app.wsgiapp",
+        "v": "gunicorn.app.pasterapp",
+        "analisis": {
+          "modo": "inducida",
+          "L": 2,
+          "M": 0,
+          "lost": 2,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 1,
+              "E_internal_sin_lazos": 0,
+              "beta": 1,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 1,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 1,
+          "beta_lost": 1,
+          "beta_lost_componentes": 1,
+          "beta_cond": 0,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 2,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": false,
+          "ley_direccion_ok": true
+        }
+      },
+      {
+        "pkg": "h11",
+        "u": "h11._events",
+        "v": "h11._headers",
+        "analisis": {
+          "modo": "inducida",
+          "L": 2,
+          "M": 0,
+          "lost": 2,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 0,
+          "beta_lost_componentes": 1,
+          "beta_cond": 0,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 2,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        }
+      },
+      {
+        "pkg": "h11",
+        "u": "h11._headers",
+        "v": "h11._events",
+        "analisis": {
+          "modo": "inducida",
+          "L": 2,
+          "M": 0,
+          "lost": 2,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 0,
+          "beta_lost_componentes": 1,
+          "beta_cond": 0,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 2,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        }
+      },
+      {
+        "pkg": "huey",
+        "u": "huey.contrib.djhuey",
+        "v": "huey.contrib.djhuey.tasks_backend",
+        "analisis": {
+          "modo": "inducida",
+          "L": 2,
+          "M": 0,
+          "lost": 2,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 0,
+          "beta_lost_componentes": 1,
+          "beta_cond": 0,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 2,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        }
+      },
+      {
+        "pkg": "huey",
+        "u": "huey.contrib.djhuey.tasks_backend",
+        "v": "huey.contrib.djhuey",
+        "analisis": {
+          "modo": "inducida",
+          "L": 2,
+          "M": 0,
+          "lost": 2,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 0,
+          "beta_lost_componentes": 1,
+          "beta_cond": 0,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 2,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        }
+      },
+      {
+        "pkg": "invoke",
+        "u": "invoke.parser",
+        "v": "invoke.parser.parser",
+        "analisis": {
+          "modo": "inducida",
+          "L": 8,
+          "M": 6,
+          "lost": 2,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 0,
+          "beta_lost_componentes": 2,
+          "beta_cond": 0,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 3,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        }
+      },
+      {
+        "pkg": "litestar",
+        "u": "litestar._asgi",
+        "v": "litestar._asgi.asgi_router",
+        "analisis": {
+          "modo": "inducida",
+          "L": 177,
+          "M": 167,
+          "lost": 10,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 6,
+          "beta_lost_componentes": 2,
+          "beta_cond": 12,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 11,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        }
+      },
+      {
+        "pkg": "litestar",
+        "u": "litestar._kwargs",
+        "v": "litestar._kwargs.kwargs_model",
+        "analisis": {
+          "modo": "inducida",
+          "L": 177,
+          "M": 171,
+          "lost": 6,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 2,
+          "beta_lost_componentes": 1,
+          "beta_cond": 7,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 7,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        }
+      },
+      {
+        "pkg": "litestar",
+        "u": "litestar._signature",
+        "v": "litestar._signature.model",
+        "analisis": {
+          "modo": "inducida",
+          "L": 177,
+          "M": 174,
+          "lost": 3,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 0,
+          "beta_lost_componentes": 2,
+          "beta_cond": 1,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 4,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        }
+      },
+      {
+        "pkg": "litestar",
+        "u": "litestar.config.compression",
+        "v": "litestar.middleware.compression",
+        "analisis": {
+          "modo": "inducida",
+          "L": 177,
+          "M": 171,
+          "lost": 6,
+          "lado": "both",
+          "C2": 4,
+          "relay": true,
+          "familia": [
+            {
+              "w": 4,
+              "E_internal": 8,
+              "E_internal_sin_lazos": 8,
+              "beta": 5,
+              "beta_sin_lazos": 5
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 5,
+          "beta_max_sin_lazos": 5,
+          "beta_sum": 5,
+          "beta_lost": 8,
+          "beta_lost_componentes": 1,
+          "beta_cond": 2,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 4,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        }
+      },
+      {
+        "pkg": "litestar",
+        "u": "litestar.middleware.compression",
+        "v": "litestar.middleware.compression.middleware",
+        "analisis": {
+          "modo": "inducida",
+          "L": 177,
+          "M": 171,
+          "lost": 6,
+          "lado": "both",
+          "C2": 5,
+          "relay": true,
+          "familia": [
+            {
+              "w": 5,
+              "E_internal": 10,
+              "E_internal_sin_lazos": 10,
+              "beta": 6,
+              "beta_sin_lazos": 6
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 6,
+          "beta_max_sin_lazos": 6,
+          "beta_sum": 6,
+          "beta_lost": 8,
+          "beta_lost_componentes": 1,
+          "beta_cond": 1,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 3,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        }
+      },
+      {
+        "pkg": "loguru",
+        "u": "loguru",
+        "v": "loguru._logger",
+        "analisis": {
+          "modo": "inducida",
+          "L": 2,
+          "M": 0,
+          "lost": 2,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 0,
+          "beta_lost_componentes": 1,
+          "beta_cond": 0,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 2,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        }
+      },
+      {
+        "pkg": "loguru",
+        "u": "loguru._logger",
+        "v": "loguru",
+        "analisis": {
+          "modo": "inducida",
+          "L": 2,
+          "M": 0,
+          "lost": 2,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 0,
+          "beta_lost_componentes": 1,
+          "beta_cond": 0,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 2,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        }
+      },
+      {
+        "pkg": "markdown-it-py",
+        "u": "markdown_it.helpers",
+        "v": "markdown_it.helpers.parse_link_label",
+        "analisis": {
+          "modo": "inducida",
+          "L": 38,
+          "M": 36,
+          "lost": 2,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 0,
+          "beta_lost_componentes": 2,
+          "beta_cond": 0,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 3,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        }
+      },
+      {
+        "pkg": "marshmallow",
+        "u": "marshmallow.class_registry",
+        "v": "marshmallow",
+        "analisis": {
+          "modo": "inducida",
+          "L": 4,
+          "M": 2,
+          "lost": 2,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 0,
+          "beta_lost_componentes": 2,
+          "beta_cond": 0,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 3,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        }
+      },
+      {
+        "pkg": "packaging",
+        "u": "packaging.ranges",
+        "v": "packaging.specifiers",
+        "analisis": {
+          "modo": "inducida",
+          "L": 2,
+          "M": 0,
+          "lost": 2,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 0,
+          "beta_lost_componentes": 1,
+          "beta_cond": 0,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 2,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        }
+      },
+      {
+        "pkg": "packaging",
+        "u": "packaging.specifiers",
+        "v": "packaging.ranges",
+        "analisis": {
+          "modo": "inducida",
+          "L": 2,
+          "M": 0,
+          "lost": 2,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 0,
+          "beta_lost_componentes": 1,
+          "beta_cond": 0,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 2,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        }
+      },
+      {
+        "pkg": "peewee",
+        "u": "peewee",
+        "v": "playhouse.sqlite_udf",
+        "analisis": {
+          "modo": "inducida",
+          "L": 2,
+          "M": 0,
+          "lost": 2,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 0,
+          "beta_lost_componentes": 1,
+          "beta_cond": 0,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 2,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        }
+      },
+      {
+        "pkg": "peewee",
+        "u": "playhouse.sqlite_udf",
+        "v": "peewee",
+        "analisis": {
+          "modo": "inducida",
+          "L": 2,
+          "M": 0,
+          "lost": 2,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 0,
+          "beta_lost_componentes": 1,
+          "beta_cond": 0,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 2,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        }
+      },
+      {
+        "pkg": "prompt-toolkit",
+        "u": "prompt_toolkit.styles",
+        "v": "prompt_toolkit.styles.style_transformation",
+        "analisis": {
+          "modo": "inducida",
+          "L": 98,
+          "M": 96,
+          "lost": 2,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 0,
+          "beta_lost_componentes": 2,
+          "beta_cond": 0,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 3,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        }
+      },
+      {
+        "pkg": "python-dateutil",
+        "u": "dateutil.tz",
+        "v": "dateutil.tz.tz",
+        "analisis": {
+          "modo": "inducida",
+          "L": 6,
+          "M": 0,
+          "lost": 6,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 3,
+          "beta_lost_componentes": 1,
+          "beta_cond": 3,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 6,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        }
+      },
+      {
+        "pkg": "responses",
+        "u": "responses",
+        "v": "responses.registries",
+        "analisis": {
+          "modo": "inducida",
+          "L": 2,
+          "M": 0,
+          "lost": 2,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 0,
+          "beta_lost_componentes": 1,
+          "beta_cond": 0,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 2,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        }
+      },
+      {
+        "pkg": "responses",
+        "u": "responses.registries",
+        "v": "responses",
+        "analisis": {
+          "modo": "inducida",
+          "L": 2,
+          "M": 0,
+          "lost": 2,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 0,
+          "beta_lost_componentes": 1,
+          "beta_cond": 0,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 2,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        }
+      },
+      {
+        "pkg": "sqlmodel",
+        "u": "sqlmodel._compat",
+        "v": "sqlmodel.main",
+        "analisis": {
+          "modo": "inducida",
+          "L": 2,
+          "M": 0,
+          "lost": 2,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 0,
+          "beta_lost_componentes": 1,
+          "beta_cond": 0,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 2,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        }
+      },
+      {
+        "pkg": "sqlmodel",
+        "u": "sqlmodel.main",
+        "v": "sqlmodel._compat",
+        "analisis": {
+          "modo": "inducida",
+          "L": 2,
+          "M": 0,
+          "lost": 2,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 0,
+          "beta_lost_componentes": 1,
+          "beta_cond": 0,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 2,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        }
+      },
+      {
+        "pkg": "taskiq",
+        "u": "taskiq.depends.progress_tracker",
+        "v": "taskiq.context",
+        "analisis": {
+          "modo": "inducida",
+          "L": 11,
+          "M": 6,
+          "lost": 5,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 1,
+          "beta_lost_componentes": 2,
+          "beta_cond": 3,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 6,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        }
+      },
+      {
+        "pkg": "toolz",
+        "u": "toolz",
+        "v": "toolz.curried",
+        "analisis": {
+          "modo": "inducida",
+          "L": 3,
+          "M": 0,
+          "lost": 3,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 1,
+          "beta_lost_componentes": 1,
+          "beta_cond": 1,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 3,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        }
+      },
+      {
+        "pkg": "tqdm",
+        "u": "tqdm",
+        "v": "tqdm._tqdm_pandas",
+        "analisis": {
+          "modo": "inducida",
+          "L": 2,
+          "M": 0,
+          "lost": 2,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 0,
+          "beta_lost_componentes": 1,
+          "beta_cond": 0,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 2,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        }
+      },
+      {
+        "pkg": "tqdm",
+        "u": "tqdm._tqdm_pandas",
+        "v": "tqdm",
+        "analisis": {
+          "modo": "inducida",
+          "L": 2,
+          "M": 0,
+          "lost": 2,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 0,
+          "beta_lost_componentes": 1,
+          "beta_cond": 0,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 2,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        }
+      },
+      {
+        "pkg": "traitlets",
+        "u": "traitlets.log",
+        "v": "traitlets.config",
+        "analisis": {
+          "modo": "inducida",
+          "L": 5,
+          "M": 0,
+          "lost": 5,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 4,
+          "beta_lost_componentes": 1,
+          "beta_cond": 4,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 5,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        }
+      },
+      {
+        "pkg": "websocket-client",
+        "u": "websocket._dispatcher",
+        "v": "websocket._app",
+        "analisis": {
+          "modo": "inducida",
+          "L": 3,
+          "M": 0,
+          "lost": 3,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 1,
+          "beta_lost_componentes": 1,
+          "beta_cond": 1,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 3,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        }
+      },
+      {
+        "pkg": "websockets",
+        "u": "websockets.extensions",
+        "v": "websockets.extensions.base",
+        "analisis": {
+          "modo": "inducida",
+          "L": 4,
+          "M": 2,
+          "lost": 2,
+          "lado": "both",
+          "C2": 0,
+          "relay": false,
+          "familia": [
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            },
+            {
+              "w": 1,
+              "E_internal": 0,
+              "E_internal_sin_lazos": 0,
+              "beta": 0,
+              "beta_sin_lazos": 0
+            }
+          ],
+          "beta_max": 0,
+          "beta_max_sin_lazos": 0,
+          "beta_sum": 0,
+          "beta_lost": 0,
+          "beta_lost_componentes": 2,
+          "beta_cond": 0,
+          "beta_cond_componentes": 1,
+          "n_componentes_Le": 3,
+          "identidad_w_beta_sin_lazos": true,
+          "identidad_w_beta_con_lazos": true,
+          "ley_direccion_ok": true
+        }
+      }
+    ]
+  },
+  "veredictos": {
+    "H_RELEVO_BETA": "no_es_predictor_independiente_es_identidad_con_el_bit_de_relevo",
+    "beta_interno": "sin auto-lazos, beta_max>0 <=> existe SCC de lost con |C|>=2 (identidad: 2/2 y 48/48 en 50 wheels; 2/2 y 42/42 en 44 both inducidos PyPI). Con auto-lazos hay 2 FP en los 44 both PyPI (gunicorn): un singleton con lazo tiene beta=1 aunque w=1.",
+    "beta_lost_como_predictor": "no: 50 wheels 2 TP / 5 FP / 43 TN; 44 both inducidos PyPI 2 TP / 11 FP / 31 TN; 6 primaria inducida 0 TP / 2 FP / 4 TN",
+    "beta_cond_como_predictor": "no: 50 wheels 2 TP / 19 FP / 29 TN; 44 both inducidos PyPI 2 TP / 11 FP / 31 TN; 6 primaria inducida 0 TP / 5 FP / 1 TN",
+    "testigo": "mlflow lost=[2] beta=1 C2=2 (relevo) vs aiohttp lost=[1] beta=0 C2=0 (terminal); mismo DAG no ponderado, distinta fibra",
+    "correccion_pypi": "los 4 relevos both de la primaria PyPI (dynaconf 1, joblib 3) son artefactos de M global fuera de L; con M inducido los 6 puentes both primarios son terminales (3 siguen siendo both, 3 pasan a forward/return)"
+  },
+  "tiempo_s": 3.69
+}

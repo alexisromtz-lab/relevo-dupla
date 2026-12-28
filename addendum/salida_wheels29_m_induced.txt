@@ -1,0 +1,9 @@
+CHEQUEO — M_global vs M_inducida sobre wheels_29 (5,780 puentes)
+puentes=5780  M_global_ok=5780  C2_ok=5780  lado_ok=5780
+paquetes con SCC externa no trivial: 14/29
+puentes donde M_G != M_L: 0
+de ellos cambian lado: 0  cambian C2: 0  cambian el bit relay: 0
+relays sellados (global)=38  relays inducidos=38
+veredicto: sin efecto
+checks: {"5_780_puentes": true, "M_global_reproduce_M_y_dc_5780_de_5780": true, "C2_global_reproduce_C2_sellado_5780_de_5780": true, "lado_global_reproduce_lado_sellado_5780_de_5780": true, "38_relays_sellados": true, "reparto_relays_29_7_2_bajo_global": true, "identidad_relay_inducida": true}
+TODO_VERDE=True
